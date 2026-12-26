@@ -25,13 +25,13 @@ export default function Home() {
       <WrittenReviews />
       <ToolsMarquee />
       <LatestBlogs />
+      <CTABanner />
       <PainPoints />
       <AboutIntro />
       <PortfolioShowcase />
       <WhyChooseUs />
       <PricingPlans />
       <FAQ />
-      <CTABanner />
     </main>
   );
 }
