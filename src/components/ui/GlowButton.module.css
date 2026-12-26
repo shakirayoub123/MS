@@ -1,0 +1,150 @@
+/*
+ * Glow button — values measured from the reference design.
+ * Change --end to recolour the right side (reference uses #000).
+ */
+.btn {
+  --end: #04052a; /* right side: dark navy */
+  --dot-gap: 3.9px; /* ≈ 7% of button height */
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--end);
+  color: #fff;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    -2px -1px 12px -4px rgba(60, 70, 255, 0.55),
+    0 8px 22px -14px rgba(20, 30, 200, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn:hover {
+  box-shadow:
+    -2px -1px 16px -3px rgba(70, 80, 255, 0.7),
+    0 12px 30px -12px rgba(30, 45, 230, 0.55);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:focus-visible {
+  outline: 2px solid #4f63ff;
+  outline-offset: 3px;
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Sizes (dot grid scales with height) */
+.sm { height: 44px; padding: 0 26px; font-size: 14px; --dot-gap: 3.1px; }
+.md { height: 56px; padding: 0 36px; font-size: 16px; --dot-gap: 3.9px; }
+.lg { height: 64px; padding: 0 44px; font-size: 18px; --dot-gap: 4.4px; }
+
+/* Navy fill: rgb(0,1,100) on the left → --end by ~57% (fade curve measured from reference). */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(60% 90% at 12% 100%, rgba(0, 1, 80, 0.35), transparent 70%),
+    linear-gradient(
+      90deg,
+      #000164 0%,
+      color-mix(in srgb, #000164 94%, var(--end)) 10%,
+      color-mix(in srgb, #000164 66%, var(--end)) 20%,
+      color-mix(in srgb, #000164 46%, var(--end)) 30%,
+      color-mix(in srgb, #000164 26%, var(--end)) 40%,
+      color-mix(in srgb, #000164 14%, var(--end)) 47%,
+      var(--end) 57%
+    );
+  transition: transform 0.5s ease;
+  transform-origin: left center;
+}
+.btn:hover .glow {
+  transform: scaleX(1.15);
+}
+
+/* Blue dot grid: strongest top-left, gone by ~48% across and ~65% down */
+.dots {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: radial-gradient(
+    circle,
+    rgba(72, 78, 255, 0.95) 0,
+    rgba(72, 78, 255, 0.95) calc(var(--dot-gap) * 0.17),
+    transparent calc(var(--dot-gap) * 0.24)
+  );
+  background-size: var(--dot-gap) var(--dot-gap);
+  background-position: calc(var(--dot-gap) * 0.5) calc(var(--dot-gap) * 0.3);
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 0%, #000 18%, transparent 48%),
+    linear-gradient(180deg, #000 0%, #000 30%, transparent 68%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, #000 0%, #000 18%, transparent 48%),
+    linear-gradient(180deg, #000 0%, #000 30%, transparent 68%);
+  mask-composite: intersect;
+  transition: opacity 0.3s ease;
+}
+.btn:hover .dots {
+  opacity: 1;
+}
+
+/* Bloom on the top edge around 20–35% */
+.flare {
+  position: absolute;
+  top: -1px;
+  left: 16%;
+  width: 24%;
+  height: 4px;
+  z-index: 1;
+  background: radial-gradient(closest-side, rgba(45, 45, 255, 0.95), rgba(40, 40, 250, 0.35) 65%, transparent);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+/* 1px rim: white top-left curve → light blue → vivid blue → grey (rgb 34,34,35) */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background:
+    radial-gradient(
+      30% 110% at 8% 0%,
+      #fefeff 0%,
+      #e1e6fc 30%,
+      #8288fc 50%,
+      #2624fa 72%,
+      rgba(9, 15, 188, 0.8) 88%,
+      transparent 100%
+    ),
+    linear-gradient(90deg, rgba(40, 45, 200, 0.55) 0%, rgba(40, 45, 200, 0.2) 25%, transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.13));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.2);
+}

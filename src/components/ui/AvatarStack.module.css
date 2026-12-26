@@ -1,0 +1,51 @@
+/* Overlapping avatars: pop in on load, hop in a wave on hover. */
+.stack {
+  position: relative;
+  display: flex;
+}
+
+.item {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  flex-shrink: 0;
+  animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 0.08s);
+}
+.item + .item {
+  margin-left: calc(var(--overlap) * -1);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--card);
+  background-color: var(--card);
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.stack:hover .avatar {
+  animation: wave 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 0.07s);
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-5px); }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item, .stack:hover .avatar { animation: none; }
+}
