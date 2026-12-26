@@ -120,7 +120,8 @@ export default function Testimonials() {
         const t = i === 0 ? 1 : Math.min(Math.max(p - (i - 1), 0), 1); // entering
         const depth = Math.min(Math.max(p - i, 0), n - 1 - i); // cards stacked on top
         el.style.transform = `translateY(${ENTER * (1 - t) + STEP_Y * depth}px) scale(${1 - STEP_S * depth})`;
-        el.style.opacity = String(t);
+        // become fully opaque early so the card underneath never shows through
+        el.style.opacity = String(Math.min(1, t * 3));
       });
 
       const words = wordsRef.current;

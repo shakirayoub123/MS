@@ -1,0 +1,28 @@
+/* Three columns of review cards drifting up/down, faded top and bottom. */
+.wall {
+  height: 640px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  animation: drift var(--duration) linear infinite;
+  animation-direction: var(--direction);
+}
+.wall:hover .column {
+  animation-play-state: paused;
+}
+.set {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 16px;
+}
+@keyframes drift {
+  to { transform: translateY(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .column { animation: none; }
+}

@@ -1,0 +1,100 @@
+/* Journal cards — hover: lavender, slight tilt + grow, image zoom, yellow tag. */
+.section {
+  --pill: #eae4d8;
+  --tag: #f2efe8;
+  --tag-hover: #f8d95b;
+  --card: #ffffff;
+  --card-border: rgba(17, 18, 24, 0.07);
+  --card-hover: #ece6ff;
+  --card-hover-border: #c9bdf6;
+  --meta: #858792;
+  --spark: #f25c2a;
+}
+:global([data-theme="dark"]) .section {
+  --pill: rgba(255, 255, 255, 0.08);
+  --tag: rgba(255, 255, 255, 0.85);
+  --card: #0c0c14;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-hover: #1c1844;
+  --card-hover-border: #5b4fd6;
+  --meta: #9a9cb0;
+}
+
+.pill {
+  background: var(--pill);
+  border-radius: 9999px;
+  color: var(--foreground);
+}
+
+.card {
+  display: block;
+  padding: 10px 10px 24px;
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--card-border);
+  transition:
+    transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.card:hover,
+.card:focus-visible {
+  background: var(--card-hover);
+  box-shadow: 0 0 0 1px var(--card-hover-border), 0 20px 40px -28px rgba(70, 50, 180, 0.45);
+  transform: rotate(-1deg) scale(1.02);
+  outline: none;
+}
+
+.media {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--pill);
+}
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card:hover .img { transform: scale(1.07); }
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  width: 62%;
+  height: 40px;
+  padding-left: 22px;
+  border-radius: 9999px;
+  background: var(--tag);
+  color: #111218;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  transition: background-color 0.3s ease;
+}
+.card:hover .tag { background: var(--tag-hover); }
+
+.meta { color: var(--meta); }
+.spark { color: var(--spark); }
+
+/* "Read the journal" dots wave on hover */
+.dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.btn:hover .dots span { animation: hop 0.6s ease-in-out infinite; }
+.btn:hover .dots span:nth-child(2) { animation-delay: 0.1s; }
+.btn:hover .dots span:nth-child(3) { animation-delay: 0.2s; }
+@keyframes hop { 50% { transform: translateY(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .img { transition: none; }
+  .card:hover { transform: none; }
+  .btn:hover .dots span { animation: none; }
+}
