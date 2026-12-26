@@ -1,0 +1,166 @@
+/* "Process"-style service cards with animated browser-window mockups. */
+.section {
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.06);
+  --win-bar: #e6e6e3;
+  --win-body: #f1f1ef;
+  --panel: #e8e8e5;
+  --line: rgba(0, 0, 0, 0.12);
+  --line-strong: rgba(0, 0, 0, 0.35);
+  --text: #141414;
+  --text-dim: rgba(20, 20, 20, 0.55);
+  --accent: 60, 70, 245;
+  --badge-bg: #ffffff;
+}
+:global([data-theme="dark"]) .section {
+  /* solid colours (no transparency) so the animated mockups stay cheap to paint */
+  --card-bg: #0c0c12;
+  --card-border: #1c1c24;
+  --win-bar: #2b2b33;
+  --win-body: #16161c;
+  --panel: #212128;
+  --line: #34343c;
+  --line-strong: #6f6f78;
+  --text: #ffffff;
+  --text-dim: rgba(255, 255, 255, 0.6);
+  --accent: 95, 105, 255;
+  --badge-bg: #0c0c12;
+}
+
+.badge {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--badge-bg);
+  border: 1px solid var(--card-border);
+  font-size: 14px;
+  line-height: 16.8px;
+  color: var(--text);
+}
+
+.card {
+  contain: paint; /* keep animation repaints inside the card */
+  display: flex;
+  flex-direction: column;
+  padding: 20px 30px 26px;
+  border-radius: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 30px -20px rgba(1, 0, 70, 0.25);
+}
+
+/* ---------- browser window ---------- */
+.window {
+  height: 175px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--win-body);
+  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 60%, transparent 100%);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 15px;
+  padding-left: 10px;
+  background: var(--win-bar);
+}
+.dot { width: 5px; height: 5px; border-radius: 50%; }
+.body {
+  display: flex;
+  gap: 6px;
+  height: calc(100% - 15px);
+  padding: 6px;
+}
+.panel {
+  border-radius: 6px;
+  background: var(--panel);
+}
+.text { color: var(--text); }
+.dim { color: var(--text-dim); }
+.line { height: 2px; border-radius: 2px; background: var(--line); }
+.lineStrong { height: 2px; border-radius: 2px; background: var(--line-strong); }
+
+/* bar chart: highlight walks across the bars */
+.chartBar {
+  width: 9px;
+  background: var(--line-strong);
+  animation: barPulse 4s infinite;
+  animation-delay: calc(var(--i) * 1s);
+}
+@keyframes barPulse {
+  0%, 22% { background: rgb(var(--accent)); }
+  28%, 100% { background: var(--line-strong); }
+}
+
+/* target arrow: flies in and lands */
+.arrow {
+  animation: arrowIn 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: 30px 30px;
+}
+@keyframes arrowIn {
+  0% { transform: translate(14px, -14px); opacity: 0; }
+  15% { opacity: 1; }
+  35%, 85% { transform: translate(0, 0); opacity: 1; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+
+/* code typing caret */
+.caret {
+  display: inline-block;
+  width: 5px;
+  height: 9px;
+  margin-left: 1px;
+  vertical-align: -1px;
+  background: rgb(var(--accent));
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* list highlight cycles through 4 rows */
+.highlight {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 4px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--card-border);
+  animation: rowCycle 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes rowCycle {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(26px); }
+  50%, 70% { transform: translateY(52px); }
+  75%, 95% { transform: translateY(78px); }
+  100% { transform: translateY(0); }
+}
+
+.spin { animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.progress {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 30%;
+  border-radius: 2px;
+  background: rgb(var(--accent));
+  animation: load 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes load {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(340%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chartBar, .arrow, .caret, .highlight, .spin, .progress::after { animation: none; }
+}

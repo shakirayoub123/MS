@@ -17,11 +17,12 @@
 }
 
 [data-theme="dark"] {
-  --background: #0e0e0e;
+  --background: #000000; /* below the gradient */
+  --page-gradient: linear-gradient(180deg, #010046 0%, #000000 100vh);
   --foreground: #f4f4f2;
-  --muted: #a3a3a0;
-  --card: #181818;
-  --border: #2a2a2a;
+  --muted: #a9a9cf;
+  --card: #08085a; /* slightly lighter navy for navbar, badge, cards */
+  --border: #1e1e74;
   --accent: #ee6846;
   --accent-hover: #f27b5c;
   --accent-ink: #f4f4f2;
@@ -40,6 +41,8 @@
   --color-success: var(--success);
   --font-sans: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
   --font-hand: var(--font-hand);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 }
 
 html {
@@ -50,7 +53,7 @@ html[data-theme="dark"] {
 }
 
 body {
-  background: var(--background);
+  background: var(--page-gradient, none) no-repeat, var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;

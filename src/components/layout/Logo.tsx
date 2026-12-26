@@ -8,7 +8,7 @@ export default function Logo() {
         className="relative grid size-[26px] place-items-center overflow-hidden rounded-[7px] shadow-[0_2px_8px_-3px_rgba(20,30,200,0.6)]"
         style={{
           background:
-            "radial-gradient(120% 120% at 0% 0%, #2a2fe0 0%, #0a0f9a 35%, #000164 60%, #04052a 100%)",
+            "linear-gradient(135deg, #010046 0%, #000000 100%)",
         }}
       >
         {/* light rim on the top-left, like the button */}

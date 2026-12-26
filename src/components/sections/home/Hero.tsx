@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import GlowButton from "@/components/ui/GlowButton";
 import AvatarStack from "@/components/ui/AvatarStack";
@@ -6,7 +5,7 @@ import { team } from "@/data/team";
 
 export default function Hero() {
   return (
-    <section className="px-4 pb-24 pt-14 sm:pt-[76px]">
+    <section className="px-4 pb-20 pt-14 sm:pt-[76px]">
       <div className="mx-auto flex max-w-[1180px] flex-col items-center text-center">
         {/* Badge */}
         <div className="flex items-center rounded-full border border-border bg-card py-[3px] pl-[3px] pr-4 shadow-[0_4px_14px_-8px_rgba(0,0,0,0.12)]">
@@ -67,12 +66,9 @@ export default function Hero() {
           </div>
 
           <GlowButton href={siteConfig.bookingUrl}>Book a free call</GlowButton>
-          <Link
-            href="/portfolio"
-            className="flex h-[56px] items-center rounded-full border border-border bg-card px-8 text-base font-medium text-foreground transition-colors hover:bg-background"
-          >
+          <GlowButton href="/portfolio" variant="outline">
             See our work
-          </Link>
+          </GlowButton>
         </div>
       </div>
     </section>

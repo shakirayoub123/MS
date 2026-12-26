@@ -1,7 +1,7 @@
 import Hero from "@/components/sections/home/Hero";
 import PainPoints from "@/components/sections/home/PainPoints";
 import AboutIntro from "@/components/sections/home/AboutIntro";
-import ClientLogos from "@/components/sections/home/ClientLogos";
+import PaymentMethods from "@/components/sections/home/PaymentMethods";
 import ServicesGrid from "@/components/sections/home/ServicesGrid";
 import PortfolioShowcase from "@/components/sections/home/PortfolioShowcase";
 import WhyChooseUs from "@/components/sections/home/WhyChooseUs";
@@ -15,13 +15,13 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <PaymentMethods />
+      <ServicesGrid />
+      <Testimonials />
       <PainPoints />
       <AboutIntro />
-      <ClientLogos />
-      <ServicesGrid />
       <PortfolioShowcase />
       <WhyChooseUs />
-      <Testimonials />
       <PricingPlans />
       <FAQ />
       <LatestBlogs />
