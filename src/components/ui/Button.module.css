@@ -41,14 +41,14 @@
   background-size: 200% 100%;
   background-position: 0% center;
   box-shadow:
-    0 0 0 3px rgba(255, 255, 255, 0.6),
+    0 0 0 var(--btn-ring, 3px) rgba(255, 255, 255, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.25),
     0 10px 25px -8px rgba(14, 127, 198, 0.45);
 }
 .primary:hover {
   background-position: 100% center;
   box-shadow:
-    0 0 0 3px rgba(255, 255, 255, 0.8),
+    0 0 0 var(--btn-ring, 3px) rgba(255, 255, 255, 0.8),
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
     0 18px 40px -10px rgba(14, 127, 198, 0.6);
 }
@@ -138,25 +138,37 @@
 
 /* dark theme */
 :global([data-theme="dark"]) .primary {
+  /* brighter brand indigo → blue so it doesn't sink into the black page */
+  background-image: linear-gradient(90deg, #0d0b6e 0%, #0a5f9a 50%, #0d0b6e 100%);
   box-shadow:
-    0 0 0 3px rgba(255, 255, 255, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 10px 25px -8px rgba(14, 127, 198, 0.45);
+    0 0 0 var(--btn-ring, 3px) rgba(38, 36, 250, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 28px -8px rgba(38, 36, 250, 0.6);
 }
 :global([data-theme="dark"]) .primary:hover {
   box-shadow:
-    0 0 0 3px rgba(255, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 18px 40px -10px rgba(14, 127, 198, 0.6);
+    0 0 0 var(--btn-ring, 3px) rgba(19, 156, 231, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 18px 40px -10px rgba(14, 127, 198, 0.7);
+}
+:global([data-theme="dark"]) .avatar {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
 }
 :global([data-theme="dark"]) .soft {
   color: #fff;
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  /* navy glass in the brand blues, so it pairs with the gradient button */
+  background-image: linear-gradient(180deg, rgba(38, 36, 250, 0.22) 0%, rgba(1, 0, 70, 0.55) 100%);
+  border-color: rgba(111, 139, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 25px -10px rgba(38, 36, 250, 0.45);
 }
 :global([data-theme="dark"]) .soft:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(14, 127, 198, 0.12);
+  border-color: rgba(19, 156, 231, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 16px 32px -12px rgba(14, 127, 198, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,37 +1,121 @@
-/* "The tools we build with" — grey tray holding a 6×2 grid of white tool cards. */
+/* Tools section — grey tray with three rows of tool cards moving in alternating directions. */
 .section {
   --tray: #e9e9e5;
   --tool-card: #ffffff;
   --tool-ring: #e1e1dc;
   --tool-sub: #666663;
+  --glow: rgba(14, 127, 198, 0.2); /* cursor light between the cards */
+  --hover-ring: #0e7fc6; /* brand blue, same as the main button */
+  --hover-card: #ffffff;
 }
 :global([data-theme="dark"]) .section {
   --tray: rgba(255, 255, 255, 0.05);
   --tool-card: #0c0c14;
   --tool-ring: rgba(255, 255, 255, 0.08);
   --tool-sub: #a9a9cf;
+  --glow: rgba(14, 127, 198, 0.45);
+  --hover-ring: #2b9be0;
+  --hover-card: #0d1524;
 }
 
 .tray {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  padding: 10px;
+  position: relative;
+  isolation: isolate;
+  padding: 5px 0;
+  overflow: hidden;
   border-radius: 24px;
   background: var(--tray);
 }
-@media (min-width: 768px) { .tray { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .tray { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* Cursor light: a soft brand-blue glow in the gaps behind the cards. */
+.tray::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 100%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.tray[data-lit]::before { opacity: 1; }
+
+/* 3D reveal tied to the scroll position; browsers without support just show the tray flat. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tray {
+      transform-origin: 50% 0;
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+  }
+}
+@keyframes unfold {
+  from { opacity: 0.25; transform: perspective(1400px) rotateX(26deg) scale(0.88); }
+  to { opacity: 1; transform: perspective(1400px) rotateX(0deg) scale(1); }
+}
+
+/* Cards fade at the edges; the tray background does not. */
+.row {
+  display: flex;
+  overflow: hidden;
+  padding: 5px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+  padding-right: 10px;
+  animation: slide 55s linear infinite;
+}
+.row:nth-child(2) .track { animation-duration: 65s; animation-direction: reverse; }
+.row:nth-child(3) .track { animation-duration: 60s; }
+/* fallback only: ToolsStage eases the row to a stop when JS is running */
+.tray:not([data-live]) .row:hover .track { animation-play-state: paused; }
+
+@keyframes slide {
+  to { transform: translateX(-100%); }
+}
 
 .card {
+  --brand: var(--brand-light);
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   justify-content: space-between;
+  width: 190px;
   min-height: 148px;
   padding: 22px;
   border-radius: 18px;
   background: var(--tool-card);
-  box-shadow: 0 0 0 1px var(--tool-ring);
+  box-shadow: inset 0 0 0 1px var(--tool-ring);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
 }
+:global([data-theme="dark"]) .card { --brand: var(--brand-dark); }
+.icon {
+  fill: var(--brand);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* hover: the row stops, the card gets a brand-blue outline and the icon grows a little */
+.card:hover {
+  background: var(--hover-card);
+  box-shadow: inset 0 0 0 1.5px var(--hover-ring);
+}
+.card:hover .icon { transform: scale(1.12); }
 
 .sub { color: var(--tool-sub); }
+
+@media (max-width: 639px) {
+  .card { width: 164px; min-height: 136px; padding: 18px; }
+}
+
+/* No motion: one copy per row, swipe or scroll sideways instead. */
+@media (prefers-reduced-motion: reduce) {
+  .row { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .track { animation: none; padding-left: 10px; }
+  .track[aria-hidden="true"] { display: none; }
+  .card, .icon { transition: none; }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { siteConfig } from "@/data/site";
 import Button from "@/components/ui/Button";
@@ -7,15 +8,12 @@ import s from "./FAQ.module.css";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 const faqs = [
-  { q: "How much of my time does this take?", a: "About one hour a week: a 30-minute shoot plan call and quick approvals in a shared board." },
-  { q: "Do you film on site or use creators?", a: "Both. Our crew films on site for product and founder content, and we cast vetted creators from our network for UGC-style videos." },
-  { q: "Which platforms do you work on?", a: "Instagram, TikTok and YouTube Shorts, plus LinkedIn for B2B brands. Every video is cut natively for each platform, never just resized." },
-  { q: "How fast will we see results?", a: "Most clients see their first 100K-view post within 30 days, and steady follower growth from month two as the weekly rhythm compounds." },
-  { q: "Can we approve content before it goes live?", a: "Always. Every script and edit lands in your shared board first, and nothing is posted until you approve it." },
-  { q: "Do you lock us into a long contract?", a: "No. It’s month to month after the first 90 days, and you can pause or cancel with 30 days’ notice." },
+  { q: "How much will my project cost?", a: "It depends on what you need. After a free call, you get a written quote with the scope and price, so you know the cost before any work starts." },
+  { q: "How long will it take?", a: "It depends on the size of the project. You get a timeline with clear milestones before we begin." },
+  { q: "I’m not sure what I need. Can you help?", a: "Yes. Tell us the problem, such as too few enquiries or too much manual work, and we’ll suggest where to start." },
+  { q: "Will I own my website or software?", a: "Yes. Once the project is paid for, what we build for you is yours." },
+  { q: "What happens after launch?", a: "We offer maintenance and support to fix problems, make updates and keep improving." },
 ];
-
-const avatars = ["/images/reels/emily.jpg", "/images/reels/ava.jpg", "/images/reels/claire.jpg"];
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
@@ -27,7 +25,7 @@ export default function FAQ() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeader
             eyebrow={
-            <svg viewBox="0 0 24 24" width={22} height={22} className="text-[#f06a2b]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <svg viewBox="0 0 24 24" width={22} height={22} className="text-[#139ce7]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
               <path d="M12 3v6M5 7l4 4M3 14h5" />
             </svg>
             }
@@ -36,23 +34,24 @@ export default function FAQ() {
                 Questions, <span className="font-serif font-normal italic tracking-[-0.02em] text-[1.08em]">answered</span>
               </>
             }
-            description="Everything brands ask before their first shoot. Still curious? Ask a strategist, not a sales rep."
+            description="Everything businesses ask before starting a project. Still curious? Ask a strategist, not a sales rep."
           />
 
           <div className={`mt-6 rounded-3xl p-[26px] ${s.card}`}>
             <div className="flex items-start justify-between gap-3">
-              <div className="flex -space-x-2.5">
-                {avatars.map((src) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={src} src={src} alt="" className="size-10 rounded-full object-cover ring-2 ring-white dark:ring-[#0c0c14]" />
-                ))}
-              </div>
+              <Image
+                src="/images/team/founder.jpg"
+                alt="Aaqib"
+                width={112}
+                height={112}
+                className="size-14 rounded-full object-cover ring-2 ring-white dark:ring-white/15"
+              />
               <span className="inline-flex items-center gap-2 rounded-full bg-white/80 py-1.5 pl-1.5 pr-3 text-[13px] font-medium text-[#111] shadow-[0_0_0_1px_rgba(17,17,17,0.04),0_10px_24px_-10px_rgba(17,17,17,0.28)]">
                 <span className="grid size-7 place-items-center rounded-full bg-[#fde7ea] text-[12px]" aria-hidden>💬</span>
                 Ask anything
               </span>
             </div>
-            <p className="heading-card mt-5 !text-[18px] !leading-[23.4px]">Talk to Maya, our lead strategist</p>
+            <p className="heading-card mt-5 !text-[18px] !leading-[23.4px]">Talk to Aaqib, our lead strategist</p>
             <p className={`mt-1.5 flex items-center gap-2 text-[15px] ${s.dim}`}>
               <span className="size-1.5 rounded-full bg-[#3ea65a]" />
               Usually replies within an hour

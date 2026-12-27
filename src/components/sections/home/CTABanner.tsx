@@ -29,7 +29,7 @@ export default function CTABanner() {
               Tell me what you’re building, what you want to improve, or where you’re feeling stuck. I’ll help you find a
               clear next step.
             </p>
-            <Button href={siteConfig.bookingUrl} className="mt-8">
+            <Button href={siteConfig.bookingUrl} className="mt-8 [--btn-ring:1px]">
               Start a Conversation
             </Button>
           </div>

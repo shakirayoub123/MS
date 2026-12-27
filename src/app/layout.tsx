@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Geist_Mono, Instrument_Serif, Inter, Nothing_You_Could_Do, Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
+import Particles from "@/components/layout/Particles";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/data/site";
 
@@ -73,6 +74,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col">
+        <div aria-hidden className="bg-waves pointer-events-none fixed inset-0 -z-10 hidden dark:block" />
+        <Particles />
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />

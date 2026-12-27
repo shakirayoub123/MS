@@ -1,69 +1,110 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import s from "./ClientReels.module.css";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 type Testimonial = {
   id: string;
-  /** Client / business name — fill in when known. */
-  name?: string;
+  /** Person speaking in the video. */
+  person: string;
+  /** Client business + logo shown under the video. */
+  company: string;
+  logo: string;
   duration: string;
 };
 
-// Real client video testimonials (compressed for web: full clip + 6s muted preview + poster).
+// Real client video testimonials (compressed for web: full clip + poster). Videos play on hover only.
+// Only t03 (Seven Studios) is confirmed. Every other person/company pairing below is a PLACEHOLDER
+// (names invented, logos borrowed from our client list) — replace with the real speaker + company before launch.
 const testimonials: Testimonial[] = [
-  { id: "t01", duration: "0:49" },
-  { id: "t02", duration: "0:36" },
-  { id: "t03", duration: "1:36", name: "Seven Studios" },
-  { id: "t04", duration: "2:06" },
-  { id: "t05", duration: "0:50" },
-  { id: "t06", duration: "0:59" },
-  { id: "t08", duration: "1:01" },
-  { id: "t09", duration: "0:36" },
-  { id: "t10", duration: "0:45" },
-  { id: "t11", duration: "1:23" },
-  { id: "t13", duration: "1:39" },
+  { id: "t01", person: "Sarah Mitchell", company: "Phambili Coaching", logo: "phambili-coaching.png", duration: "0:49" },
+  { id: "t02", person: "Claire Dawson", company: "Oracare Dental", logo: "oracare-dental.png", duration: "0:36" },
+  { id: "t03", person: "Seven Studios", company: "Seven Studios", logo: "seven-studios.png", duration: "1:36" },
+  { id: "t04", person: "Amelia Brooks", company: "Senergie", logo: "senergie.png", duration: "2:06" },
+  { id: "t05", person: "Hannah Clarke", company: "Career Reform", logo: "career-reform.png", duration: "0:50" },
+  { id: "t06", person: "David Moreau", company: "Bonamassa", logo: "bonamassa.webp", duration: "0:59" },
+  { id: "t08", person: "Aisha Rahman", company: "Albasar", logo: "albasar.png", duration: "1:01" },
+  { id: "t09", person: "Emma Wilson", company: "The Wellbeing", logo: "the-wellbeing.png", duration: "0:36" },
+  { id: "t10", person: "Priya Sharma", company: "Speak Connection", logo: "speak-connection.png", duration: "0:45" },
+  { id: "t11", person: "Karim Nassar", company: "Clarity Within", logo: "clarity-within.png", duration: "1:23" },
+  { id: "t13", person: "Laura Becker", company: "Rasenberger Media", logo: "rasenberger-media.png", duration: "1:39" },
 ];
 
 const src = (id: string, kind: "full" | "preview" | "poster") =>
   `/videos/testimonials/${id}${kind === "preview" ? "-preview.mp4" : kind === "poster" ? ".jpg" : ".mp4"}`;
 
 function ReelCard({ t, onOpen }: { t: Testimonial; onOpen: () => void }) {
-  return (
-    <button type="button" className={s.reel} onClick={onOpen} aria-label={`Play ${t.name ?? "client"} testimonial with sound (${t.duration})`}>
-      <video
-        className={s.video}
-        src={src(t.id, "preview")}
-        poster={src(t.id, "poster")}
-        muted
-        loop
-        playsInline
-        preload="none"
-        data-preview
-        aria-hidden
-      />
-      <span className={s.overlay} />
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
 
-      <span className={s.meta}>
-        <span className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.02em]">
-          <svg viewBox="0 0 24 24" width={12} height={12} aria-hidden>
-            <circle cx="12" cy="12" r="10" fill="#fff" />
-            <path d="m7.5 12.5 3 3 6-6" fill="none" stroke="#111" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          {t.name ?? "Client testimonial"}
+  // play only while hovered; reset when the pointer leaves
+  const start = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.preload = "auto";
+    v.muted = muted;
+    v.play().catch(() => {});
+  };
+  const stop = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.pause();
+    v.currentTime = 0;
+  };
+  const toggleMute = (e: ReactMouseEvent) => {
+    e.stopPropagation();
+    const v = videoRef.current;
+    const next = !muted;
+    setMuted(next);
+    if (v) {
+      v.muted = next;
+      if (v.paused) v.play().catch(() => {});
+    }
+  };
+
+  return (
+    <div className={s.reel} onMouseEnter={start} onMouseLeave={stop}>
+      <div className={s.media}>
+        <div className={s.frame}>
+          <video
+            ref={videoRef}
+            className={s.video}
+            src={src(t.id, "full")}
+            poster={src(t.id, "poster")}
+            muted
+            loop
+            playsInline
+            preload="none"
+            data-reel
+            aria-hidden
+          />
+          <button type="button" className={s.hit} onClick={onOpen} aria-label={`Play ${t.person}, ${t.company} testimonial with sound (${t.duration})`} />
+        </div>
+        {/* notch cut into the corner, holding the mute toggle */}
+        <span className={s.notch}>
+          <button type="button" onClick={toggleMute} className={s.mute} aria-label={muted ? "Unmute video" : "Mute video"} aria-pressed={!muted}>
+            {muted ? (
+              <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M11 5 6 9H3v6h3l5 4V5z" />
+                <path d="m22 9-6 6M16 9l6 6" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M11 5 6 9H3v6h3l5 4V5z" />
+                <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+              </svg>
+            )}
+          </button>
         </span>
-        <span className="mt-2 flex items-center justify-between">
-          <span className={s.chip}>
-            <svg viewBox="0 0 24 24" width={11} height={11} fill="currentColor" aria-hidden>
-              <path d="M8 5.5v13l11-6.5z" />
-            </svg>
-            Watch with sound
-          </span>
-          <span className="text-[11px] text-white/80">{t.duration}</span>
-        </span>
-      </span>
-    </button>
+      </div>
+
+      <div className={s.foot}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/images/clients/${t.logo}`} alt={t.company} className={s.logo} loading="lazy" />
+        <p className={s.person}>{t.person}</p>
+      </div>
+    </div>
   );
 }
 
@@ -83,7 +124,7 @@ function Lightbox({ t, onClose }: { t: Testimonial; onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <div className={s.lightbox} role="dialog" aria-modal="true" aria-label={`${t.name ?? "Client"} testimonial`} onClick={onClose}>
+    <div className={s.lightbox} role="dialog" aria-modal="true" aria-label={`${t.person}, ${t.company} testimonial`} onClick={onClose}>
       <div className={s.player} onClick={(e) => e.stopPropagation()}>
         <video src={src(t.id, "full")} poster={src(t.id, "poster")} controls autoPlay playsInline className="size-full object-contain" />
         <button ref={closeRef} type="button" onClick={onClose} className={s.close} aria-label="Close video">
@@ -101,35 +142,14 @@ export default function ClientReels() {
   const rootRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setActive(null), []);
 
-  // Only play previews that are on screen (saves battery/CPU), pause the rest.
+  // pause any hover preview while the lightbox is open
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const videos = [...root.querySelectorAll<HTMLVideoElement>("video[data-preview]")];
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          const v = e.target as HTMLVideoElement;
-          if (e.isIntersecting && !reduce) {
-            if (v.preload === "none") v.preload = "auto";
-            v.play().catch(() => {});
-          } else v.pause();
-        }),
-      { threshold: 0.25 },
-    );
-    videos.forEach((v) => io.observe(v));
-    return () => io.disconnect();
-  }, []);
-
-  // pause previews while the lightbox is open
-  useEffect(() => {
-    const vids = rootRef.current?.querySelectorAll<HTMLVideoElement>("video[data-preview]") ?? [];
+    const vids = rootRef.current?.querySelectorAll<HTMLVideoElement>("video[data-reel]") ?? [];
     if (active) vids.forEach((v) => v.pause());
   }, [active]);
 
-  // one set = 11 reels × (239 + 40) px; at 40px/s
-  const duration = `${(testimonials.length * 279) / 40}s`;
+  // one set = 11 reels × (300 + 40) px; at 40px/s
+  const duration = `${(testimonials.length * 340) / 40}s`;
 
   return (
     <section id="testimonials-video" aria-label="Client video testimonials" className="py-20">
@@ -138,7 +158,7 @@ export default function ClientReels() {
           eyebrow="Client testimonials"
           eyebrowStyle="badge"
           title="Loved by creators and brands"
-          description="Real stories from the people we help show up, stand out, and grow online. Tap any video to watch with sound."
+          description="Real stories from the people we help show up, stand out, and grow online. Hover a video to play it, tap the speaker for sound."
           descriptionClassName="max-w-[600px]"
         />
       </div>

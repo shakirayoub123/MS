@@ -1,14 +1,14 @@
-/* Journal cards — hover: lavender, slight tilt + grow, image zoom, yellow tag. */
+/* Journal cards — hover: lavender, slight tilt + grow, image zoom, brand-blue tag. */
 .section {
   --pill: #eae4d8;
   --tag: #f2efe8;
-  --tag-hover: #f8d95b;
+  --tag-hover: linear-gradient(90deg, #0a0a45 0%, #0e7fc6 100%); /* same as the main button */
   --card: #ffffff;
   --card-border: rgba(17, 18, 24, 0.07);
   --card-hover: #ece6ff;
   --card-hover-border: #c9bdf6;
   --meta: #858792;
-  --spark: #f25c2a;
+  --spark: #139ce7;
 }
 :global([data-theme="dark"]) .section {
   --pill: rgba(255, 255, 255, 0.08);
@@ -75,9 +75,24 @@
   font-size: 17px;
   font-weight: 500;
   letter-spacing: -0.02em;
-  transition: background-color 0.3s ease;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.3s ease;
 }
-.card:hover .tag { background: var(--tag-hover); }
+/* gradients can't be transitioned, so the brand colour fades in as a layer */
+.tag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tag-hover);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card:hover .tag,
+.card:focus-visible .tag { color: #ffffff; }
+.card:hover .tag::before,
+.card:focus-visible .tag::before { opacity: 1; }
 
 .meta { color: var(--meta); }
 .spark { color: var(--spark); }

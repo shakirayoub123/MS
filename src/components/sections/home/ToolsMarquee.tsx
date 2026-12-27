@@ -1,29 +1,92 @@
+import type { CSSProperties } from "react";
 import {
-  siFigma, siWordpress, siShopify, siNextdotjs, siFlutter, siSupabase,
-  siClaude, siN8n, siZapier, siHubspot, siGoogleanalytics, siGooglesearchconsole,
+  siFigma, siFramer, siWebflow, siWordpress, siShopify,
+  siWoocommerce, siNextdotjs, siReact, siFlutter, siTailwindcss,
+  siNodedotjs, siMongodb, siFirebase, siSupabase, siTypescript,
+  siGit, siGithub, siVercel, siCloudflare, siStripe,
+  siGoogleanalytics, siGooglesearchconsole, siSemrush, siGoogleads, siMeta,
+  siHubspot, siMailchimp, siClaude, siN8n, siZapier,
 } from "simple-icons";
+import ToolsStage from "./ToolsStage";
 import s from "./ToolsMarquee.module.css";
 
 type Icon = { title: string; hex: string; path: string };
+type Tool = { icon: Icon; name: string; use: string; viewBox?: string };
 
-// Tools we build with — icons from simple-icons (CC0).
-const tools: { icon: Icon; name: string; use: string }[] = [
-  { icon: siFigma, name: "Figma", use: "UI & UX design" },
-  { icon: siWordpress, name: "WordPress", use: "Business websites" },
-  { icon: siShopify, name: "Shopify", use: "Online stores" },
-  { icon: siNextdotjs, name: "Next.js", use: "Web apps" },
-  { icon: siFlutter, name: "Flutter", use: "Mobile apps" },
-  { icon: siSupabase, name: "Supabase", use: "Databases and logins" },
-  { icon: siClaude, name: "Claude", use: "AI chatbots" },
-  { icon: siN8n, name: "n8n", use: "Workflow automation" },
-  { icon: siZapier, name: "Zapier", use: "App integrations" },
-  { icon: siHubspot, name: "HubSpot", use: "Leads and CRM" },
-  { icon: siGoogleanalytics, name: "Google Analytics", use: "Traffic reports" },
-  { icon: siGooglesearchconsole, name: "Search Console", use: "Google rankings" },
+// Tools we build with — icons from simple-icons (CC0). One array per moving row.
+// `viewBox` crops an icon: WooCommerce is a long wordmark, so only its "Woo" bubble is shown.
+const rows: Tool[][] = [
+  [
+    { icon: siFigma, name: "Figma", use: "UI & UX design" },
+    { icon: siFramer, name: "Framer", use: "Interactive websites" },
+    { icon: siWebflow, name: "Webflow", use: "Marketing websites" },
+    { icon: siWordpress, name: "WordPress", use: "Business websites" },
+    { icon: siShopify, name: "Shopify", use: "Online stores" },
+    { icon: siWoocommerce, name: "WooCommerce", use: "WordPress stores", viewBox: "0 7.85 8.3 8.3" },
+    { icon: siNextdotjs, name: "Next.js", use: "Web apps" },
+    { icon: siReact, name: "React", use: "User interfaces" },
+    { icon: siFlutter, name: "Flutter", use: "Mobile apps" },
+    { icon: siTailwindcss, name: "Tailwind CSS", use: "Styling" },
+  ],
+  [
+    { icon: siNodedotjs, name: "Node.js", use: "Backend and APIs" },
+    { icon: siMongodb, name: "MongoDB", use: "Databases" },
+    { icon: siFirebase, name: "Firebase", use: "App backend" },
+    { icon: siSupabase, name: "Supabase", use: "Databases and logins" },
+    { icon: siTypescript, name: "TypeScript", use: "Reliable code" },
+    { icon: siGit, name: "Git", use: "Version control" },
+    { icon: siGithub, name: "GitHub", use: "Code hosting" },
+    { icon: siVercel, name: "Vercel", use: "Fast hosting" },
+    { icon: siCloudflare, name: "Cloudflare", use: "Speed and security" },
+    { icon: siStripe, name: "Stripe", use: "Online payments" },
+  ],
+  [
+    { icon: siGoogleanalytics, name: "Google Analytics", use: "Traffic reports" },
+    { icon: siGooglesearchconsole, name: "Search Console", use: "Google rankings" },
+    { icon: siSemrush, name: "Semrush", use: "SEO research" },
+    { icon: siGoogleads, name: "Google Ads", use: "Search ads" },
+    { icon: siMeta, name: "Meta", use: "Social ads" },
+    { icon: siHubspot, name: "HubSpot", use: "Leads and CRM" },
+    { icon: siMailchimp, name: "Mailchimp", use: "Email marketing" },
+    { icon: siClaude, name: "Claude", use: "AI chatbots" },
+    { icon: siN8n, name: "n8n", use: "Workflow automation" },
+    { icon: siZapier, name: "Zapier", use: "App integrations" },
+  ],
 ];
 
-// Black brand marks (Next.js…) follow the text colour so they stay visible in dark mode.
-const colorFor = (hex: string) => (hex === "000000" ? "currentColor" : `#${hex}`);
+// Brand colours that are too faint on one of the themes get a readable version there.
+const INK = "var(--foreground)";
+const lightFix: Record<string, string> = { "Next.js": INK, Vercel: INK, GitHub: INK, Mailchimp: INK, React: "#149eca" };
+const darkFix: Record<string, string> = {
+  "Next.js": INK,
+  Vercel: INK,
+  GitHub: INK,
+  Flutter: "#47c5fb",
+  Framer: "#4d8aff",
+  WordPress: "#3a9cc9",
+  WooCommerce: "#b77baa",
+  Meta: "#3b8dff",
+};
+
+const brandVars = (t: Tool) =>
+  ({
+    "--brand-light": lightFix[t.name] ?? `#${t.icon.hex}`,
+    "--brand-dark": darkFix[t.name] ?? `#${t.icon.hex}`,
+  }) as CSSProperties;
+
+function Card({ t }: { t: Tool }) {
+  return (
+    <li className={s.card} style={brandVars(t)}>
+      <svg viewBox={t.viewBox ?? "0 0 24 24"} width={32} height={32} aria-hidden className={s.icon}>
+        <path d={t.icon.path} />
+      </svg>
+      <div className="mt-6">
+        <p className="text-[17px] font-medium leading-[22px] tracking-[-0.01em] text-foreground">{t.name}</p>
+        <p className={`mt-1 text-[14px] leading-[18.9px] ${s.sub}`}>{t.use}</p>
+      </div>
+    </li>
+  );
+}
 
 function PointingHand() {
   return (
@@ -38,29 +101,28 @@ export default function ToolsMarquee() {
   return (
     <section id="tools" aria-label="Tools we build with" className={`px-4 py-24 ${s.section}`}>
       <div className="mx-auto max-w-[1200px]">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-          <h2 className="heading-section flex items-center gap-5">
-            <PointingHand />
-            The tools we build with
-          </h2>
-          <p className="max-w-[420px] text-[16px] leading-[25.92px] tracking-[-0.004em] text-muted lg:pt-1.5">
-            Every site comes with its own logins for these, so nothing is locked to us.
-          </p>
-        </div>
+        <h2 className="heading-section flex items-center gap-5">
+          <PointingHand />
+          The tools and technologies behind our work
+        </h2>
+        <p className="text-lead mt-5 max-w-[640px]">
+          Trusted platforms we use to design, build and grow your business.
+        </p>
 
-        <ul className={`mt-[45px] ${s.tray}`}>
-          {tools.map((t) => (
-            <li key={t.name} className={s.card}>
-              <svg viewBox="0 0 24 24" width={32} height={32} fill={colorFor(t.icon.hex)} role="img" aria-label={t.icon.title} className="text-foreground">
-                <path d={t.icon.path} />
-              </svg>
-              <div className="mt-6">
-                <p className="text-[17px] font-medium leading-[22px] tracking-[-0.01em] text-foreground">{t.name}</p>
-                <p className={`mt-1 text-[14px] leading-[18.9px] ${s.sub}`}>{t.use}</p>
-              </div>
-            </li>
+        <ToolsStage className={`mt-[45px] ${s.tray}`}>
+          {rows.map((row, r) => (
+            <div key={r} className={s.row}>
+              {/* 2 copies so the loop never shows a gap */}
+              {[0, 1].map((copy) => (
+                <ul key={copy} className={s.track} aria-hidden={copy > 0}>
+                  {row.map((t) => (
+                    <Card key={t.name} t={t} />
+                  ))}
+                </ul>
+              ))}
+            </div>
           ))}
-        </ul>
+        </ToolsStage>
       </div>
     </section>
   );

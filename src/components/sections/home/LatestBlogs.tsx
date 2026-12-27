@@ -42,11 +42,12 @@ export default function LatestBlogs() {
         </span>
 
         <div className="mt-3 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="heading-section max-w-[860px]">
-            Ideas on design, branding and growth.
-          </h2>
+          <div>
+            <h2 className="heading-section max-w-[860px]">Ideas to help your business grow</h2>
+            <p className="text-lead mt-4 max-w-[640px]">Practical insights on websites, software, AI and search.</p>
+          </div>
           <span className="shrink-0">
-            <Button href="/blog">Read the journal</Button>
+            <Button href="/blog">Read all articles</Button>
           </span>
         </div>
 

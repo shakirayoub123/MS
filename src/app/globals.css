@@ -18,7 +18,8 @@
 
 [data-theme="dark"] {
   --background: #000000; /* below the gradient */
-  --page-gradient: linear-gradient(180deg, #010046 0%, #000000 100vh);
+  /* black, with a faint navy tint at the edges; glowing wave ribbons (.bg-waves) + particles sit on top */
+  --page-gradient: linear-gradient(90deg, #01010f 0%, #000000 30%, #000000 70%, #01010f 100%);
   --foreground: #f4f4f2;
   --muted: #a9a9cf;
   --card: #08085a; /* slightly lighter navy for navbar, badge, cards */
@@ -50,6 +51,9 @@ html {
 }
 html[data-theme="dark"] {
   color-scheme: dark;
+}
+html[data-theme="dark"] body {
+  background-attachment: fixed;
 }
 
 body {
@@ -147,4 +151,13 @@ body {
     line-height: 16.8px;
     color: var(--foreground);
   }
+}
+
+/* dark theme: glowing blue wave ribbons, top-left + bottom-right (public/images/bg/waves.svg) */
+.bg-waves {
+  background: url("/images/bg/waves.svg") center / cover no-repeat;
+  opacity: 0.55; /* kept dim so text and sections stay readable */
+  /* fade the waves out through the centre column where headings and text sit */
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.55) 14%, rgba(0, 0, 0, 0.08) 30%, rgba(0, 0, 0, 0.08) 70%, rgba(0, 0, 0, 0.55) 86%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.55) 14%, rgba(0, 0, 0, 0.08) 30%, rgba(0, 0, 0, 0.08) 70%, rgba(0, 0, 0, 0.55) 86%, #000 100%);
 }

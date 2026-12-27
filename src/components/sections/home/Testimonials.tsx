@@ -119,35 +119,29 @@ function Card({ s }: { s: Story }) {
           <span className="rounded-full bg-[#0a0a45] px-3 py-1 text-[12.5px] font-medium text-white">{s.service}</span>
           <span className="rounded-full bg-white/60 px-3 py-1 text-[12.5px] font-medium text-[#1e1e1e]">{s.industry}</span>
         </div>
-        <p className="mt-5 text-[13px] font-medium uppercase tracking-[0.08em] text-[#0e7fc6]">{s.name}</p>
-        <h3 className="mt-2 text-[24px] font-semibold leading-[29px] tracking-[-0.03em] text-[#0a0a1f] md:text-[30px] md:leading-[35px]">
+        <p className="mt-4 text-[20px] font-medium leading-[26px] tracking-[-0.01em] text-[#111]">{s.name}</p>
+        <h3 className="mt-2 text-[22px] font-medium leading-[28px] tracking-[-0.02em] text-[#111] md:text-[26px] md:leading-[32px]">
           {s.headline}
         </h3>
         <p className="mt-3 text-[15.5px] leading-[24px] text-[#4a4a48]">{s.description}</p>
 
-        <div className="mt-6 border-t border-black/10 pt-4 md:mt-auto">
-          <p className="text-[13px] font-semibold text-[#111]/85">Services delivered</p>
-          <div className="mt-2 flex items-center justify-between gap-4">
-            <ul className="flex min-w-0 flex-wrap gap-1.5">
-              {s.delivered.map((d) => (
-                <li key={d} className="rounded-full border border-black/[0.08] bg-white/35 px-2.5 py-1 text-[12.5px] font-medium text-[#1e1e1e]/60">
-                  {d}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={s.url ?? "/portfolio"}
-              {...(s.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="group inline-flex shrink-0 items-center gap-2.5 text-[15px] font-medium text-[#111]"
-            >
-              View Project
-              <span className="grid size-9 place-items-center rounded-full bg-[linear-gradient(90deg,#0a0a45_0%,#0e7fc6_50%,#0a0a45_100%)] bg-size-[200%_100%] bg-position-[0%_center] text-white shadow-[0_0_0_3px_rgba(255,255,255,0.6),inset_0_1px_0_rgba(255,255,255,0.25),0_10px_25px_-8px_rgba(14,127,198,0.45)] transition-[background-position,transform,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:bg-position-[100%_center] group-hover:shadow-[0_0_0_3px_rgba(255,255,255,0.8),inset_0_1px_0_rgba(255,255,255,0.3),0_18px_40px_-10px_rgba(14,127,198,0.6)]">
-                <svg viewBox="0 0 24 24" width={15} height={15} fill="none" stroke="currentColor" strokeWidth="2.4" className="transition-transform duration-500 group-hover:rotate-45" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                  <path d="M7 17 17 7M9 7h8v8" />
-                </svg>
-              </span>
-            </a>
+        <div className="mt-6 flex items-center justify-between gap-4 border-t border-black/10 pt-4 md:mt-auto">
+          <div className="min-w-0">
+            <p className="text-[15px] font-semibold text-[#111]">Services Delivered</p>
+            <p className="mt-1 text-[13.5px] leading-[20px] text-[#6f6f6f]">{s.delivered.join(" · ")}</p>
           </div>
+          <a
+            href={s.url ?? "/portfolio"}
+            {...(s.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-[#111]"
+          >
+            View Project
+            <span className="grid size-[22px] place-items-center rounded-[5px] bg-[#0e7fc6] text-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+              <svg viewBox="0 0 24 24" width={13} height={13} fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M7 17 17 7M9 7h8v8" />
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
     </div>
