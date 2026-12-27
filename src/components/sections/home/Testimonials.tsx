@@ -159,12 +159,12 @@ export default function Testimonials() {
           </p>
 
           {/* heading */}
-          <h2 className="relative text-center text-[34px] font-medium leading-[1.05] tracking-[-0.04em] text-foreground md:text-[48px] md:leading-[50.4px]">
+          <h2 className="heading-section relative text-center">
             <svg viewBox="0 0 24 24" width={22} height={22} className="absolute -left-6 -top-4 text-[#f06a2b]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
               <path d="M12 3v6M5 7l4 4M3 14h5" />
             </svg>
             Brands that stopped the{" "}
-            <span className="font-serif text-[38px] font-normal italic tracking-[-0.02em] md:text-[52px]">scroll</span>
+            <span className="font-serif font-normal italic tracking-[-0.02em] text-[1.08em]">scroll</span>
           </h2>
 
           {/* card deck */}

@@ -19,6 +19,7 @@ const generalSans = localFont({
 
 const inter = Inter({
   subsets: ["latin"],
+  axes: ["opsz"], // enables the "Inter Display" optical size
   variable: "--font-inter",
   display: "swap",
 });

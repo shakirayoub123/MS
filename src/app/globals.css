@@ -59,3 +59,41 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
+
+/* ---------- Shared type scale (General Sans) ---------- */
+@layer components {
+  /* section headings — 52/55, -0.04em, 500 */
+  .heading-section {
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: var(--foreground);
+  }
+  /* card titles — 22/29, -0.02em, 500 */
+  .heading-card {
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 29px;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+  /* section subtitles — 18/27 */
+  .text-lead {
+    font-size: 17px;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+  /* card / body copy — 15/23 */
+  .text-body {
+    font-size: 15px;
+    line-height: 23px;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  @media (min-width: 640px) {
+    .heading-section { font-size: 52px; line-height: 55px; }
+    .text-lead { font-size: 18px; line-height: 27px; }
+  }
+}

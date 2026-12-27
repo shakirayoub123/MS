@@ -128,10 +128,10 @@ export default function ServicesGrid() {
     <section id="services" className={`px-4 py-24 ${s.section}`}>
       <div className="mx-auto max-w-[1200px]">
         <span className={s.badge}>Process</span>
-        <h2 className="mt-5 text-[36px] font-medium leading-[1.2] tracking-[-0.02em] text-foreground sm:text-[50px] sm:leading-[60px]">
+        <h2 className="heading-section mt-5">
           Your path to excellence
         </h2>
-        <p className="mt-2.5 max-w-[600px] text-[18px] leading-[27px] tracking-[-0.02em] text-foreground/80">
+        <p className="text-lead mt-4 max-w-[600px]">
           A simple, effective approach to deliver excellence.
         </p>
 
@@ -139,8 +139,8 @@ export default function ServicesGrid() {
           {steps.map((st) => (
             <article key={st.title} className={s.card}>
               {st.mock}
-              <h3 className="mt-10 text-[22px] leading-[26.4px] tracking-[-0.02em] text-foreground">{st.title}</h3>
-              <p className="mt-2.5 text-[16px] leading-[22.4px] tracking-[-0.02em] text-foreground/70">{st.text}</p>
+              <h3 className="heading-card mt-10">{st.title}</h3>
+              <p className="text-body mt-2.5">{st.text}</p>
             </article>
           ))}
         </div>

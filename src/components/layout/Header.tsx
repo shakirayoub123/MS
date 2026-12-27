@@ -1,22 +1,43 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 import Dropdown from "./Dropdown";
-import NavLink from "./NavLink";
+import NavLink, { Underline } from "./NavLink";
+import MegaMenu from "./MegaMenu";
 import { ChevronDown, Globe, Check, Menu, Close } from "@/components/icons";
 import { mainNav, pagesMenu } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
+import { industries } from "@/data/industries";
 import GlowButton from "@/components/ui/GlowButton";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // hover intent: open immediately, close after a short delay
+  const openMega = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setMegaOpen(true);
+  };
+  const closeMega = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setMegaOpen(false), 150);
+  };
+
+  useEffect(() => {
+    if (!megaOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMegaOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [megaOpen]);
 
   return (
     <header className="sticky top-0 z-50 px-4 pt-[15px]">
-      <nav className="mx-auto max-w-[1180px] rounded-2xl border border-border bg-card shadow-[0_10px_30px_-14px_rgba(0,0,0,0.14)]">
+      <nav className="relative mx-auto max-w-[1180px] rounded-2xl border border-border bg-card shadow-[0_10px_30px_-14px_rgba(0,0,0,0.14)]">
         <div className="flex h-[60px] items-center pl-5 pr-[7px]">
           <Logo />
 
@@ -27,27 +48,18 @@ export default function Header() {
                 <NavLink href={item.href}>{item.label}</NavLink>
               </li>
             ))}
-            <li>
-              <Dropdown label="Pages" underline trigger={<>Pages <ChevronDown /></>}>
-                <div className="grid w-[420px] grid-cols-2 gap-1">
-                  {pagesMenu.map((col) => (
-                    <div key={col.title} className="p-2">
-                      <p className="px-2 pb-2 text-xs font-medium uppercase tracking-wider text-muted">
-                        {col.title}
-                      </p>
-                      {col.links.map((l) => (
-                        <Link
-                          key={l.href}
-                          href={l.href}
-                          className="block rounded-lg px-2 py-2 text-[15px] font-medium transition-colors hover:bg-background"
-                        >
-                          {l.label}
-                        </Link>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </Dropdown>
+            <li onMouseEnter={openMega} onMouseLeave={closeMega}>
+              <button
+                type="button"
+                aria-expanded={megaOpen}
+                aria-controls="industries-menu"
+                onClick={() => setMegaOpen((o) => !o)}
+                className="group relative flex items-center gap-1.5 py-2 text-[15px] font-medium leading-[18px] tracking-[-0.005em] text-foreground outline-none"
+              >
+                Industries
+                <ChevronDown className={`transition-transform duration-200 ${megaOpen ? "rotate-180" : ""}`} />
+                <Underline active={megaOpen} />
+              </button>
             </li>
           </ul>
 
@@ -84,6 +96,11 @@ export default function Header() {
           </div>
         </div>
 
+        {/* Industries mega menu (desktop) */}
+        <div className="hidden lg:block">
+          <MegaMenu open={megaOpen} onEnter={openMega} onLeave={closeMega} onNavigate={() => setMegaOpen(false)} />
+        </div>
+
         {/* Mobile menu */}
         {mobileOpen && (
           <div className="border-t border-border px-5 pb-5 pt-3 lg:hidden">
@@ -96,6 +113,16 @@ export default function Header() {
                     className="block py-3 text-[17px] font-medium"
                   >
                     {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs font-medium uppercase tracking-wider text-muted">Industries</p>
+            <ul className="mt-1 grid grid-cols-2 gap-x-4">
+              {industries.map((i) => (
+                <li key={i.slug}>
+                  <Link href={`/industries/${i.slug}`} onClick={() => setMobileOpen(false)} className="block py-2 text-[15px]">
+                    {i.title}
                   </Link>
                 </li>
               ))}

@@ -17,7 +17,7 @@ export default function CTABanner() {
         <div className="relative grid gap-10 md:grid-cols-[1fr_380px] md:items-start md:gap-16">
           <div className="md:pt-2.5">
             <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-white/90">Let’s collaborate</p>
-            <h2 className="mt-6 text-[40px] font-medium leading-[1] tracking-[-0.045em] sm:text-[56px] sm:leading-[55px]">
+            <h2 className="heading-section mt-6 !text-white">
               Have a good idea?
               <br />
               Let’s make it real.
@@ -25,7 +25,7 @@ export default function CTABanner() {
           </div>
 
           <div className="md:pt-0">
-            <p className="text-[17px] leading-[26px] tracking-[0.005em] text-white/95 sm:text-[18px]">
+            <p className="text-lead !text-white/90">
               Tell me what you’re building, what you want to improve, or where you’re feeling stuck. I’ll help you find a
               clear next step.
             </p>

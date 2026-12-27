@@ -1,86 +1,102 @@
-import type { ReactNode } from "react";
+import type { CSSProperties } from "react";
+import styles from "./ClientLogos.module.css";
 
-/* Dummy client logos (mark + name). Replace with real client logos later. */
-const logos: { name: string; svg: ReactNode }[] = [
-  {
-    name: "Upwise",
-    svg: <path d="M7 4.5h12.5V17h-3.3v-6.8l-8.9 8.9-2.4-2.4 8.9-8.9H7z" />,
-  },
-  {
-    name: "Crossway",
-    svg: <path d="M10.9 2h2.2v7.4l1.4 1.5H22v2.2h-7.5l-1.4 1.5V22h-2.2v-7.4l-1.4-1.5H2v-2.2h7.5l1.4-1.5z" />,
-  },
-  {
-    name: "Stackly",
-    svg: (
-      <>
-        <rect x="3" y="3.5" width="13" height="4.5" rx="2.25" />
-        <rect x="8" y="9.75" width="13" height="4.5" rx="2.25" opacity=".7" />
-        <rect x="5" y="16" width="13" height="4.5" rx="2.25" opacity=".45" />
-      </>
-    ),
-  },
-  {
-    name: "Hexacore",
-    svg: (
-      <>
-        <path
-          d="M12 2.8 20 7.4v9.2l-8 4.6-8-4.6V7.4z"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-        />
-        <circle cx="12" cy="12" r="2.6" />
-      </>
-    ),
-  },
-  {
-    name: "Brightly",
-    svg: <path d="M12 2c.6 4.4 1.6 7 3.2 8.4 1.5 1.2 3.8 1.4 6.8 1.6-3 .2-5.3.4-6.8 1.6-1.6 1.4-2.6 4-3.2 8.4-.6-4.4-1.6-7-3.2-8.4C7.3 12.4 5 12.2 2 12c3-.2 5.3-.4 6.8-1.6C10.4 9 11.4 6.4 12 2z" />,
-  },
-  {
-    name: "Switchr",
-    svg: (
-      <>
-        <rect x="2" y="6" width="20" height="12" rx="6" opacity=".45" />
-        <circle cx="8" cy="12" r="5" />
-      </>
-    ),
-  },
-  {
-    name: "Summitly",
-    svg: (
-      <>
-        <path d="m12 2.5 8.5 7.3-2.3 2.4L12 6.9l-6.2 5.3-2.3-2.4z" />
-        <path d="m12 10.3 8.5 7.3-2.3 2.4L12 14.7l-6.2 5.3-2.3-2.4z" opacity=".6" />
-      </>
-    ),
-  },
+type Client = {
+  name: string;
+  logo: string;
+  /** Logo is only a symbol → show the client name next to it. */
+  withName?: boolean;
+  /** White logo → flip to dark so it shows on the white pill. */
+  invert?: boolean;
+};
+
+// Clients we've worked with (logos supplied by Mir Web).
+const clients: Client[] = [
+  { name: "Senergie", logo: "/images/clients/senergie.png" },
+  { name: "Be Human Leadership", logo: "/images/clients/be-human-leadership.png" },
+  { name: "S Clinic", logo: "/images/clients/s-clinic.webp" },
+  { name: "The Belvoir Collection", logo: "/images/clients/the-belvoir-collection.webp", invert: true },
+  { name: "Phambili Coaching", logo: "/images/clients/phambili-coaching.png" },
+  { name: "Clarity Within", logo: "/images/clients/clarity-within.png", withName: true },
+  { name: "The Wellbeing", logo: "/images/clients/the-wellbeing.png", withName: true },
+  { name: "Helle Køster", logo: "/images/clients/helle-koster.svg" },
+  { name: "Rasenberger Media", logo: "/images/clients/rasenberger-media.png" },
+  { name: "Speak Connection", logo: "/images/clients/speak-connection.png" },
+  { name: "The Change Canvas", logo: "/images/clients/the-change-canvas.webp" },
+  { name: "Kasia Grusky", logo: "/images/clients/kasia-grusky.png" },
+  { name: "Client", logo: "/images/clients/client-13.png" },
+  { name: "Mashar", logo: "/images/clients/mashar.svg", withName: true },
+  { name: "Madeline Miller", logo: "/images/clients/madeline-miller.webp" },
+  { name: "Silverbow Strategies", logo: "/images/clients/silverbow-strategies.webp", withName: true },
+  { name: "Client", logo: "/images/clients/client-17.png" },
+  { name: "Rashmi", logo: "/images/clients/rashmi.png", withName: true },
+  { name: "Oracare Dental Kensington", logo: "/images/clients/oracare-dental.png" },
+  { name: "Albasar", logo: "/images/clients/albasar.png", withName: true },
+  { name: "Seven Studios", logo: "/images/clients/seven-studios.png", withName: true },
+  { name: "Bonamassa", logo: "/images/clients/bonamassa.webp" },
+  { name: "Client", logo: "/images/clients/client-23.png" },
+  { name: "Career Reform", logo: "/images/clients/career-reform.png" },
 ];
+
+const rows: { items: Client[]; duration: string; direction: "normal" | "reverse" }[] = [
+  { items: clients.slice(0, 8), duration: "40s", direction: "normal" },
+  { items: clients.slice(8, 16), duration: "44s", direction: "reverse" },
+  { items: clients.slice(16), duration: "36s", direction: "normal" },
+];
+
+function Pill({ c }: { c: Client }) {
+  return (
+    <li className={styles.pill} title={c.name === "Client" ? undefined : c.name}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={c.logo}
+        alt={c.name === "Client" ? "Client logo" : c.name}
+        loading="lazy"
+        className={c.withName ? styles.mark : styles.logo}
+        style={c.invert ? { filter: "invert(1)" } : undefined}
+      />
+      {c.withName && <span>{c.name}</span>}
+    </li>
+  );
+}
 
 export default function ClientLogos() {
   return (
-    <section className="px-4">
-      <div className="mx-auto max-w-[1136px] border-t border-border pt-7">
-        <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
-          <p className="w-full text-center text-[14px] font-medium leading-[18.2px] tracking-[-0.01em] text-[#707070] dark:text-muted sm:w-auto">
-            Trusted by 2,400+ teams
-          </p>
-          <ul
-            className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[#adadad] dark:text-white/40"
-            aria-label="Clients"
+    <section id="clients" aria-label="Our clients" className="px-4 py-24">
+      <div className="mx-auto max-w-[1200px]">
+        {/* Label */}
+        <p className="flex items-center justify-center gap-2 font-mono text-[12px] font-medium uppercase leading-[15.6px] tracking-[0.04em] text-[#707070] dark:text-muted">
+          <span className="size-2 rounded-full bg-[#2624fa]" />
+          Our clients
+        </p>
+
+        {/* Headline + description */}
+        <h2 className="heading-section mt-6 text-center lg:whitespace-nowrap">
+          Trusted by Businesses Across Industries.
+        </h2>
+        <p className="text-lead mx-auto mt-5 max-w-[640px] text-center lg:max-w-none lg:whitespace-nowrap">
+          Trusted by businesses worldwide to deliver impactful digital solutions and lasting partnerships.
+        </p>
+      </div>
+
+      {/* Ticker rows (edges fade out) */}
+      <div className={`mx-auto mt-14 max-w-[1200px] ${styles.rows}`}>
+        {rows.map((row, r) => (
+          <div
+            key={r}
+            className={styles.row}
+            style={{ "--duration": row.duration, "--direction": row.direction } as CSSProperties}
           >
-            {logos.map((l) => (
-              <li key={l.name} className="flex items-center gap-1.5">
-                <svg viewBox="0 0 24 24" width={22} height={22} fill="currentColor" aria-hidden>
-                  {l.svg}
-                </svg>
-                <span className="text-[17px] font-semibold leading-none tracking-[-0.03em]">{l.name}</span>
-              </li>
+            {/* 3 copies so the loop never shows a gap */}
+            {[0, 1, 2].map((copy) => (
+              <ul key={copy} className={styles.track} aria-hidden={copy > 0}>
+                {row.items.map((c, i) => (
+                  <Pill key={`${c.logo}-${i}`} c={c} />
+                ))}
+              </ul>
             ))}
-          </ul>
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );

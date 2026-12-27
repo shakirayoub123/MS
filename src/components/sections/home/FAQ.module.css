@@ -1,0 +1,87 @@
+.section {
+  --open-bg: #ebebe8; /* a touch darker than the page, like the reference */
+  --row-line: #ececec;
+  --icon-bg: #e3e2de;
+  --icon-ink: #1e1e1e;
+  --icon-on: #1e1e1e;
+  --dim: #6f6f6f;
+  --num-on: #e8833a;
+  --num-off: #a3a3a3;
+  --card-bg: linear-gradient(135deg, #fdf1ea 0%, #fbeef0 50%, #f3eef9 100%);
+}
+:global([data-theme="dark"]) .section {
+  --open-bg: rgba(255, 255, 255, 0.05);
+  --row-line: rgba(255, 255, 255, 0.1);
+  --icon-bg: rgba(255, 255, 255, 0.08);
+  --icon-ink: #ffffff;
+  --icon-on: #ffffff;
+  --dim: #a9a9cf;
+  --num-off: #8a8ab0;
+  --card-bg: linear-gradient(135deg, rgba(240, 106, 43, 0.1) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(120, 110, 255, 0.12) 100%);
+}
+
+.item {
+  border-radius: 20px;
+  transition: background-color 0.3s ease;
+}
+.item + .item { margin-top: 0; }
+.item[data-open="true"] { background: var(--open-bg); }
+.item[data-open="false"] { border-radius: 0; box-shadow: inset 0 -1px 0 var(--row-line); }
+
+.trigger {
+  display: grid;
+  grid-template-columns: 56px 1fr 34px;
+  align-items: start;
+  column-gap: 0;
+  width: 100%;
+  padding: 28px 26px; /* closed rows ≈ 90px tall, like the reference */
+  text-align: left;
+  cursor: pointer;
+}
+.item[data-open="false"] .trigger { align-items: center; }
+.item[data-open="false"] .num { padding-top: 0; }
+.item[data-open="true"] .trigger { padding: 26px 26px 28px; }
+.num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1;
+  padding-top: 4px;
+  color: var(--num-off);
+  transition: color 0.3s ease;
+}
+.item[data-open="true"] .num { color: var(--num-on); }
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: var(--icon-bg);
+  color: var(--icon-ink);
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.35s ease;
+}
+.trigger:hover .icon,
+.item[data-open="true"] .icon {
+  background: var(--icon-on);
+  color: var(--background);
+}
+.item[data-open="true"] .icon { transform: rotate(180deg); }
+
+/* smooth height animation */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.item[data-open="true"] .panel { grid-template-rows: 1fr; }
+.panelInner { overflow: hidden; }
+
+.dim { color: var(--dim); }
+.card { background: var(--card-bg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel, .icon { transition: none; }
+}
+

@@ -41,7 +41,7 @@ export default function LatestBlogs() {
         </span>
 
         <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <h2 className="max-w-[760px] text-[28px] leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[36px] sm:leading-[39.6px]">
+          <h2 className="heading-section max-w-[860px]">
             Notes on design, brand building, and the details that make digital experiences feel considered.
           </h2>
           <Link
@@ -71,8 +71,8 @@ export default function LatestBlogs() {
                   <span className={s.spark} aria-hidden>✷</span>
                   {p.read}
                 </p>
-                <h3 className="mt-2.5 max-w-[270px] text-[26px] leading-[29.9px] tracking-[-0.03em] text-foreground">{p.title}</h3>
-                <p className={`mt-2.5 max-w-[300px] text-[16px] leading-[24.8px] tracking-[-0.008em] ${s.meta}`}>{p.excerpt}</p>
+                <h3 className="heading-card mt-2.5 max-w-[270px]">{p.title}</h3>
+                <p className="text-body mt-2.5 max-w-[300px]">{p.excerpt}</p>
               </div>
             </Link>
           ))}

@@ -35,7 +35,7 @@ function ReviewCard({ r }: { r: Review }) {
         <Stars />
         <span className="rounded-full border border-border px-2 py-0.5 text-[12px] text-muted">{r.tag}</span>
       </div>
-      <blockquote className="mt-4 text-[16px] leading-[1.55] tracking-[-0.01em] text-foreground/85">“{r.text}”</blockquote>
+      <blockquote className="text-body mt-4 !text-foreground/85">“{r.text}”</blockquote>
       <figcaption className="mt-5 flex items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={r.avatar} alt="" className="size-10 rounded-full object-cover" />
@@ -63,10 +63,10 @@ export default function WrittenReviews() {
             <span className="inline-flex rounded-md border border-border bg-card px-2.5 py-[5px] text-[14px] leading-[16.8px] text-foreground">
               Reviews
             </span>
-            <h2 className="mt-5 text-[36px] font-medium leading-[1.2] tracking-[-0.02em] text-foreground sm:text-[50px] sm:leading-[60px]">
+            <h2 className="heading-section mt-5">
               What our clients say
             </h2>
-            <p className="mt-2.5 max-w-[600px] text-[18px] leading-[27px] tracking-[-0.02em] text-foreground/80">
+            <p className="text-lead mt-4 max-w-[600px]">
               Honest words from businesses we’ve helped launch, rank, and grow.
             </p>
           </div>
