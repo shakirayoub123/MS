@@ -126,8 +126,15 @@ function Card({ s }: { s: Story }) {
         <p className="mt-3 text-[15.5px] leading-[24px] text-[#4a4a48]">{s.description}</p>
 
         <div className="mt-6 border-t border-black/10 pt-4 md:mt-auto">
-          <div className="flex items-center justify-between gap-4">
-            <p className="text-[13px] font-medium text-[#111]/60">Services delivered</p>
+          <p className="text-[13px] font-semibold text-[#111]/85">Services delivered</p>
+          <div className="mt-2 flex items-center justify-between gap-4">
+            <ul className="flex min-w-0 flex-wrap gap-1.5">
+              {s.delivered.map((d) => (
+                <li key={d} className="rounded-full border border-black/[0.08] bg-white/35 px-2.5 py-1 text-[12.5px] font-medium text-[#1e1e1e]/60">
+                  {d}
+                </li>
+              ))}
+            </ul>
             <a
               href={s.url ?? "/portfolio"}
               {...(s.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -141,13 +148,6 @@ function Card({ s }: { s: Story }) {
               </span>
             </a>
           </div>
-          <ul className="mt-2 flex flex-wrap gap-1.5">
-            {s.delivered.map((d) => (
-              <li key={d} className="rounded-full border border-black/10 bg-white/50 px-2.5 py-1 text-[12.5px] font-medium text-[#1e1e1e]">
-                {d}
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </div>
@@ -218,15 +218,15 @@ export default function Testimonials() {
 
           {/* heading */}
           <h2 className="heading-section relative text-center">
-            <svg viewBox="0 0 24 24" width={22} height={22} className="absolute -left-6 -top-4 text-[#f06a2b]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <svg viewBox="0 0 24 24" width={22} height={22} className="absolute -left-6 -top-4 text-[#139ce7]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
               <path d="M12 3v6M5 7l4 4M3 14h5" />
             </svg>
             Brands that stopped the{" "}
-            <span className="font-serif font-normal italic tracking-[-0.02em] text-[1.08em]">scroll</span>
+            scroll
           </h2>
 
           {/* card deck */}
-          <div className="relative mt-8 h-[min(560px,calc(100svh-210px))] w-full max-w-[920px] md:mt-10 md:h-[clamp(340px,calc(100svh-270px),440px)]">
+          <div className="relative mt-8 h-[min(560px,calc(100svh-210px))] w-full max-w-[1000px] md:mt-10 md:h-[clamp(340px,calc(100svh-270px),440px)]">
             {stories.map((s, i) => (
               <div
                 key={s.name}
