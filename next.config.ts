@@ -2,13 +2,13 @@ import type { NextConfig } from "next";
 
 // Keep old WordPress URLs working (SEO) by redirecting them to the new routes.
 const legacy: Record<string, string> = {
-  "/website-design": "/services/website-design",
-  "/app-development": "/services/app-development",
-  "/application-development": "/services/app-development",
-  "/search-engine-optimization": "/services/search-engine-optimization",
-  "/socialmediamanagement": "/services/social-media-management",
-  "/linkedin-lead-generation": "/services/linkedin-lead-generation",
-  "/google-ads-management": "/services/google-ads-management",
+  "/website-design": "/services/website-development",
+  "/app-development": "/services/custom-software",
+  "/application-development": "/services/custom-software",
+  "/search-engine-optimization": "/services/seo-aeo-geo",
+  "/linkedin-lead-generation": "/services/seo-aeo-geo",
+  "/socialmediamanagement": "/services",
+  "/google-ads-management": "/services",
   "/portfolios": "/portfolio",
   "/works": "/portfolio",
   "/blogs": "/blog",

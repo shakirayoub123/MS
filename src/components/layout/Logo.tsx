@@ -1,37 +1,28 @@
+import Image from "next/image";
 import Link from "next/link";
 
+/** Mir Web Solutions logo: icon + wordmark. Blue version in light mode, white in dark mode. */
 export default function Logo() {
   return (
-    <Link href="/" aria-label="Mir Web Solutions home" className="flex shrink-0 items-center gap-2.5">
-      {/* Navy tile matching the GlowButton theme */}
-      <span
-        className="relative grid size-[26px] place-items-center overflow-hidden rounded-[7px] shadow-[0_2px_8px_-3px_rgba(20,30,200,0.6)]"
-        style={{
-          background:
-            "linear-gradient(135deg, #010046 0%, #000000 100%)",
-        }}
-      >
-        {/* light rim on the top-left, like the button */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[inherit]"
-          style={{
-            boxShadow:
-              "inset 1px 1px 0 rgba(200,205,255,0.85), inset -1px -1px 0 rgba(255,255,255,0.08)",
-          }}
-        />
-        <svg viewBox="0 0 16 16" width={13} height={13} className="relative text-white" aria-hidden>
-          <path
-            d="M2.5 12.5V3.5l5.5 5.5 5.5-5.5v9"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </span>
-      <span className="text-[22px] font-semibold leading-none tracking-[-0.03em]">Mir Web</span>
+    <Link href="/" aria-label="Mir Web Solutions home" className="flex shrink-0 items-center gap-2">
+      <Image src="/images/logo/mark-color.png" alt="" width={126} height={160} priority className="h-[34px] w-auto dark:hidden" />
+      <Image src="/images/logo/mark-white.png" alt="" width={126} height={160} priority className="hidden h-[34px] w-auto dark:block" />
+      <Image
+        src="/images/logo/wordmark-color.png"
+        alt="Mir Web Solutions — Your Growth Partner"
+        width={835}
+        height={140}
+        priority
+        className="h-[27px] w-auto dark:hidden"
+      />
+      <Image
+        src="/images/logo/wordmark-white.png"
+        alt="Mir Web Solutions — Your Growth Partner"
+        width={835}
+        height={140}
+        priority
+        className="hidden h-[27px] w-auto dark:block"
+      />
     </Link>
   );
 }

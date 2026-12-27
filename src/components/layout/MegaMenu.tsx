@@ -1,18 +1,19 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { industries } from "@/data/industries";
 import s from "./MegaMenu.module.css";
 
-// Placeholder client wordmarks — swap for real client logos (with permission).
-const logos: ReactNode[] = [
-  <span key="1" className="text-[11px] font-normal tracking-[0.06em]">NORTHWIND</span>,
-  <span key="2" className="text-[18px] font-bold tracking-[0.02em]">GLX</span>,
-  <span key="3" className="text-[14px] font-semibold tracking-[-0.02em]">SkillPath</span>,
-  <span key="4" className="text-[14px] font-medium tracking-[-0.01em]">mediaNova</span>,
-  <span key="5" className="text-[18px] font-semibold tracking-[-0.03em]">ORBIT</span>,
-  <span key="6" className="text-[15px] font-light tracking-[-0.01em]">flyhigh</span>,
-  <span key="7" className="text-[18px] font-bold italic tracking-[-0.06em]">exo</span>,
-  <span key="8" className="text-[13px] font-medium tracking-[0.06em]">ALBIRR</span>,
+// Real client logos: own colours in light mode, white in dark mode (see .logo img).
+// Use transparent logos only: one with a solid background becomes a white box in dark mode.
+// `height` evens out the visual size, since the logos have very different shapes.
+const logos: { name: string; src: string; height: number; white?: boolean }[] = [
+  { name: "Senergie", src: "/images/clients/senergie.png", height: 30 },
+  { name: "S Clinic", src: "/images/clients/s-clinic.webp", height: 24 },
+  { name: "Speak Connection", src: "/images/clients/speak-connection.png", height: 28 },
+  { name: "Kasia Grusky", src: "/images/clients/kasia-grusky.png", height: 34 },
+  { name: "The Belvoir Collection", src: "/images/clients/the-belvoir-collection.webp", height: 38, white: true }, // white file
+  { name: "Bonamassa", src: "/images/clients/bonamassa.webp", height: 28 },
+  { name: "Oracare Dental Kensington", src: "/images/clients/oracare-dental.png", height: 30 },
+  { name: "Be Human Leadership", src: "/images/clients/be-human-leadership.png", height: 44 },
 ];
 
 const Chevron = () => (
@@ -57,9 +58,10 @@ export default function MegaMenu({
             Trusted by Growing Brands
           </p>
           <div className={s.logos}>
-            {logos.map((l, i) => (
-              <div key={i} className={s.logo}>
-                {l}
+            {logos.map((l) => (
+              <div key={l.src} className={s.logo} title={l.name}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={l.src} alt={l.name} style={{ height: l.height }} className={l.white ? s.whiteLogo : undefined} />
               </div>
             ))}
           </div>

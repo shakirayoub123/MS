@@ -5,12 +5,11 @@ import s from "../ServicesGrid.module.css";
 
 // Each line: [indent, keyword, rest]
 const CODE: [number, string, string][] = [
-  [0, "export default", " function Home() {"],
-  [1, "const", " [leads, setLeads] = useState([]);"],
-  [1, "useEffect", "(() => {"],
-  [2, "", "fetchLeads().then(setLeads);"],
-  [1, "", "}, []);"],
-  [1, "return", " <Hero title=\"Grow faster\" />;"],
+  [0, "export function", " CRM() {"],
+  [1, "const", " leads = useLeads();"],
+  [1, "const", " won = leads.won();"],
+  [1, "return", " <Dashboard"],
+  [2, "", "data={leads} />;"],
   [0, "", "}"],
 ];
 const TOTAL = CODE.reduce((n, [, k, r]) => n + k.length + r.length, 0);

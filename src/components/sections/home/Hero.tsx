@@ -1,5 +1,5 @@
 import { siteConfig } from "@/data/site";
-import GlowButton from "@/components/ui/GlowButton";
+import Button from "@/components/ui/Button";
 import AvatarStack from "@/components/ui/AvatarStack";
 import { team } from "@/data/team";
 
@@ -33,7 +33,7 @@ export default function Hero() {
         </p>
 
         {/* CTAs */}
-        <div className="relative mt-9 flex flex-col items-center gap-2.5 sm:flex-row">
+        <div className="relative mt-10 flex flex-col items-center gap-5 sm:flex-row">
           {/* Handwritten note (sizes/angles measured from the reference) */}
           <div
             aria-hidden
@@ -65,10 +65,10 @@ export default function Hero() {
             </svg>
           </div>
 
-          <GlowButton href={siteConfig.bookingUrl}>Book a free call</GlowButton>
-          <GlowButton href="/portfolio" variant="outline">
-            See our work
-          </GlowButton>
+          <Button href={siteConfig.bookingUrl} avatar>Schedule a call</Button>
+          <Button href="/portfolio" variant="soft">
+            View Our Work
+          </Button>
         </div>
       </div>
     </section>

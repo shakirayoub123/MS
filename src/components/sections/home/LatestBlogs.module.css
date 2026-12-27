@@ -72,7 +72,8 @@
   border-radius: 9999px;
   background: var(--tag);
   color: #111218;
-  font-size: 20px;
+  font-size: 17px;
+  font-weight: 500;
   letter-spacing: -0.02em;
   transition: background-color 0.3s ease;
 }
@@ -81,20 +82,8 @@
 .meta { color: var(--meta); }
 .spark { color: var(--spark); }
 
-/* "Read the journal" dots wave on hover */
-.dots span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  display: inline-block;
-}
-.btn:hover .dots span { animation: hop 0.6s ease-in-out infinite; }
-.btn:hover .dots span:nth-child(2) { animation-delay: 0.1s; }
-.btn:hover .dots span:nth-child(3) { animation-delay: 0.2s; }
-@keyframes hop { 50% { transform: translateY(-3px); } }
 
 @media (prefers-reduced-motion: reduce) {
   .card, .img { transition: none; }
   .card:hover { transform: none; }
-  .btn:hover .dots span { animation: none; }
 }

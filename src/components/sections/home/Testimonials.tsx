@@ -1,40 +1,89 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef } from "react";
 
 type Story = {
-  platform: string;
-  icon: ReactNode;
-  figure: string;
-  unit: string;
-  quote: string;
+  /** Client / business name. */
   name: string;
-  role: string;
+  service: string;
+  industry: string;
+  headline: string;
+  description: string;
+  delivered: string[];
+  /** Live project URL — falls back to the portfolio page. */
+  url?: string;
   color: string; // card background
-  tint: string; // placeholder media tint
-  /** Optional media for the left panel, e.g. "/videos/halcyon.mp4" or an image. */
-  video?: string;
+  /** Project screenshot for the left panel (preferred) … */
   image?: string;
+  /** … otherwise the client logo is shown on a tinted panel. */
+  logo?: string;
+  video?: string;
 };
 
-const ic = (d: ReactNode) => (
-  <svg viewBox="0 0 24 24" width={15} height={15} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    {d}
-  </svg>
-);
-const TikTok = ic(<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.2 4.2 5 4.5" />);
-const Instagram = ic(<><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r=".6" fill="currentColor" /></>);
-const YouTube = ic(<><rect x="2.5" y="5.5" width="19" height="13" rx="4" /><path d="m10 9 5 3-5 3z" fill="currentColor" /></>);
-const LinkedIn = ic(<><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6S16 11.4 16 13v3" /></>);
-
-// Dummy testimonials — replace with real client stories before launch.
-// Images: public-domain (CC0/PDM) photos from Openverse, placeholders for client media.
+// Case studies. Phambili copy supplied by Mir Web; the others are DRAFTS — confirm details before launch.
+// Add a project screenshot via `image` (e.g. /images/work/phambili.jpg) and a live link via `url`.
 const stories: Story[] = [
-  { platform: "TikTok · Halcyon Skin", icon: TikTok, figure: "212K", unit: "followers in 6 months", quote: "“We went from 8.4K to 212K followers in six months, and we finally know which videos actually sell.”", name: "Priya Nair", image: "/images/testimonials/halcyon.jpg", role: "Founder · @halcyonskin", color: "#cfe8da", tint: "#9fcbb3" },
-  { platform: "Instagram · Bramble Coffee", icon: Instagram, figure: "41", unit: "orders from one Reel", quote: "“Three Reels a week that actually sell. Our best month on Instagram was 41 orders from a single video.”", name: "Elena Ruiz", image: "/images/testimonials/bramble.jpg", role: "Founder · @bramblecoffee", color: "#f9dcc4", tint: "#eeb88d" },
-  { platform: "YouTube · Forma Fitness", icon: YouTube, figure: "100K", unit: "subscribers in 120 days", quote: "“Zero to 100K subscribers in four months. The weekly report tells us exactly which hooks to double down on.”", name: "Jordan Hale", image: "/images/testimonials/forma.jpg", role: "Head of Growth · @formafitness", color: "#dcd6f4", tint: "#b4a9e6" },
-  { platform: "LinkedIn · Juniper & Co", icon: LinkedIn, figure: "$180K", unit: "pipeline from DMs", quote: "“I film for an hour on Monday. Three of our biggest deals this year started in my LinkedIn DMs.”", name: "Sam Okafor", image: "/images/testimonials/juniper.jpg", role: "Founder · @juniperandco", color: "#d3e7f2", tint: "#a3cbe2" },
-  { platform: "Instagram · Marlow Footwear", icon: Instagram, figure: "3.2×", unit: "ROAS on creator ads", quote: "“Creator ads beat our studio shoots on ROAS at a third of the cost, so we moved half the shoot budget.”", name: "Maya Chen", image: "/images/testimonials/marlow.jpg", role: "Head of Brand · @marlowfootwear", color: "#fde7ea", tint: "#f4b8c1" },
+  {
+    name: "Phambili Coaching",
+    service: "Website Design",
+    industry: "Coaching Industry",
+    headline: "A professional digital presence built for a growing coaching business.",
+    description:
+      "We designed and developed a modern website to showcase coaching services, communicate the brand, and create a better experience for potential clients.",
+    delivered: ["Website Design", "Development", "Responsive Design"],
+    logo: "/images/clients/phambili-coaching.png",
+    image: "/images/blog/design.jpg", // placeholder — swap for a project screenshot
+    color: "#cfe8da",
+  },
+  {
+    name: "Oracare Dental Kensington",
+    service: "Website Design",
+    industry: "Healthcare",
+    headline: "A modern dental website that makes booking a visit easy.",
+    description:
+      "We built a clean, trustworthy site that highlights treatments and the team, with a simple path for new patients to get in touch.",
+    delivered: ["Website Design", "Development", "Local SEO"],
+    logo: "/images/clients/oracare-dental.png",
+    image: "/images/testimonials/juniper.jpg", // placeholder — swap for a project screenshot
+    color: "#f9dcc4",
+  },
+  {
+    name: "Seven Studios",
+    service: "Website Development",
+    industry: "Creative Studio",
+    headline: "A bold website for a podcast and content studio.",
+    description:
+      "We designed and built a site that shows off the studio, its spaces and services, and turns curious visitors into bookings.",
+    delivered: ["Website Design", "Development", "Booking Flow"],
+    logo: "/images/clients/seven-studios.png",
+    image: "/images/work/seven-studios.jpg",
+    url: "https://sevenstudios.co.uk",
+    color: "#dcd6f4",
+  },
+  {
+    name: "Senergie",
+    service: "Website Design",
+    industry: "Personal Growth",
+    headline: "A calm, credible home online for a personal-growth brand.",
+    description:
+      "We created a website that explains the approach clearly, builds trust quickly and makes it easy to take the first step.",
+    delivered: ["Website Design", "Development", "SEO Setup"],
+    logo: "/images/clients/senergie.png",
+    image: "/images/blog/brand.jpg", // placeholder — swap for a project screenshot
+    color: "#d3e7f2",
+  },
+  {
+    name: "Career Reform",
+    service: "Website Design",
+    industry: "Education",
+    headline: "A clear, structured website for a career guidance service.",
+    description:
+      "We organised programmes and resources into an easy-to-browse site that helps students and parents find the right support.",
+    delivered: ["Website Design", "Development", "Responsive Design"],
+    logo: "/images/clients/career-reform.png",
+    image: "/images/blog/digital.jpg", // placeholder — swap for a project screenshot
+    color: "#fde7ea",
+  },
 ];
 
 const ENTER = 560; // px a new card travels up
@@ -46,17 +95,11 @@ function Media({ s }: { s: Story }) {
     return <video src={s.video} autoPlay muted loop playsInline className="size-full object-cover" />;
   if (s.image)
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={s.image} alt="" className="size-full object-cover" />;
+    return <img src={s.image} alt={`${s.name} website`} className="size-full object-cover object-top" />;
   return (
-    <div
-      className="grid size-full place-items-center"
-      style={{ background: `radial-gradient(120% 90% at 30% 20%, ${s.color} 0%, ${s.tint} 70%)` }}
-    >
-      <span className="grid size-14 place-items-center rounded-full bg-white/70 text-[#1e1e1e] shadow-sm backdrop-blur">
-        <svg viewBox="0 0 24 24" width={22} height={22} fill="currentColor" aria-hidden>
-          <path d="M8 5.5v13l11-6.5z" />
-        </svg>
-      </span>
+    <div className="grid size-full place-items-center bg-white/70 p-10">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {s.logo && <img src={s.logo} alt={`${s.name} logo`} className="max-h-[55%] max-w-[75%] object-contain" />}
     </div>
   );
 }
@@ -64,32 +107,47 @@ function Media({ s }: { s: Story }) {
 function Card({ s }: { s: Story }) {
   return (
     <div
-      className="flex h-full flex-col gap-6 rounded-[28px] p-6 text-[#1e1e1e] md:flex-row"
+      className="flex h-full flex-col gap-6 rounded-[28px] p-5 text-[#1e1e1e] shadow-[0_30px_60px_-30px_rgba(10,10,69,0.35),inset_0_0_0_1px_rgba(255,255,255,0.6)] md:flex-row md:gap-8 md:p-6"
       style={{ backgroundColor: s.color }}
     >
-      <div className="h-[180px] shrink-0 overflow-hidden rounded-[20px] md:h-full md:w-[330px]">
+      <div className="h-[200px] shrink-0 overflow-hidden rounded-[20px] md:h-full md:w-[44%] shadow-[0_12px_30px_-14px_rgba(10,10,69,0.45)]">
         <Media s={s} />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/70 px-2.5 py-1.5 text-[14px] font-medium leading-[19.6px]">
-          {s.icon}
-          {s.platform}
-        </span>
-        <p className="mt-4 flex flex-wrap items-baseline gap-x-2.5">
-          <span className="text-[48px] font-medium leading-none tracking-[-0.045em] text-[#111] md:text-[64px]">{s.figure}</span>
-          <span className="font-serif text-[22px] italic leading-[26.4px] tracking-[-0.01em]">{s.unit}</span>
-        </p>
-        <p className="mt-6 text-[18px] leading-[1.4] md:mt-auto md:text-[22px] md:leading-[30.8px]">{s.quote}</p>
+      <div className="flex min-w-0 flex-1 flex-col md:py-1">
+        {/* tags */}
+        <div className="flex flex-wrap gap-2">
+          <span className="rounded-full bg-[#0a0a45] px-3 py-1 text-[12.5px] font-medium text-white">{s.service}</span>
+          <span className="rounded-full bg-white/60 px-3 py-1 text-[12.5px] font-medium text-[#1e1e1e]">{s.industry}</span>
+        </div>
+        <p className="mt-5 text-[13px] font-medium uppercase tracking-[0.08em] text-[#0e7fc6]">{s.name}</p>
+        <h3 className="mt-2 text-[24px] font-semibold leading-[29px] tracking-[-0.03em] text-[#0a0a1f] md:text-[30px] md:leading-[35px]">
+          {s.headline}
+        </h3>
+        <p className="mt-3 text-[15.5px] leading-[24px] text-[#4a4a48]">{s.description}</p>
+
         <div className="mt-6 border-t border-black/10 pt-4 md:mt-auto">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="text-[18px] font-medium leading-[23.4px] tracking-[-0.01em] text-[#111]">{s.name}</p>
-              <p className="text-[14px] leading-[20.3px] tracking-[-0.01em] text-[#6f6f6f]">{s.role}</p>
-            </div>
-            <span className="pb-1 text-[16px] font-medium leading-none tracking-[0.08em]" aria-label="5 out of 5 stars">
-              ★★★★★
-            </span>
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-[13px] font-medium text-[#111]/60">Services delivered</p>
+            <a
+              href={s.url ?? "/portfolio"}
+              {...(s.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="group inline-flex shrink-0 items-center gap-2.5 text-[15px] font-medium text-[#111]"
+            >
+              View Project
+              <span className="grid size-9 place-items-center rounded-full bg-[linear-gradient(90deg,#0a0a45_0%,#0e7fc6_50%,#0a0a45_100%)] bg-size-[200%_100%] bg-position-[0%_center] text-white shadow-[0_0_0_3px_rgba(255,255,255,0.6),inset_0_1px_0_rgba(255,255,255,0.25),0_10px_25px_-8px_rgba(14,127,198,0.45)] transition-[background-position,transform,box-shadow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:bg-position-[100%_center] group-hover:shadow-[0_0_0_3px_rgba(255,255,255,0.8),inset_0_1px_0_rgba(255,255,255,0.3),0_18px_40px_-10px_rgba(14,127,198,0.6)]">
+                <svg viewBox="0 0 24 24" width={15} height={15} fill="none" stroke="currentColor" strokeWidth="2.4" className="transition-transform duration-500 group-hover:rotate-45" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </span>
+            </a>
           </div>
+          <ul className="mt-2 flex flex-wrap gap-1.5">
+            {s.delivered.map((d) => (
+              <li key={d} className="rounded-full border border-black/10 bg-white/50 px-2.5 py-1 text-[12.5px] font-medium text-[#1e1e1e]">
+                {d}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
@@ -148,14 +206,14 @@ export default function Testimonials() {
     <section id="testimonials" aria-label="Testimonials">
       {/* tall track; the stage sticks while the cards stack */}
       <div ref={trackRef} className="relative h-[300vh]">
-        <div className="sticky top-0 flex h-screen min-h-[640px] flex-col items-center overflow-hidden px-4 pt-[110px] md:pt-[150px]">
+        <div className="sticky top-0 flex h-svh flex-col items-center overflow-hidden px-4 pt-[96px] md:pt-[120px]">
           {/* giant background words */}
           <p
             ref={wordsRef}
             aria-hidden
             className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-[120px] font-semibold leading-none tracking-[-0.05em] text-[#111]/5 will-change-transform dark:text-white/5 md:text-[200px]"
           >
-            Kind words from brands we grew
+            Mir Web Solutions · Mir Web Solutions
           </p>
 
           {/* heading */}
@@ -168,7 +226,7 @@ export default function Testimonials() {
           </h2>
 
           {/* card deck */}
-          <div className="relative mt-10 h-[560px] w-full max-w-[800px] md:mt-[60px] md:h-[440px]">
+          <div className="relative mt-8 h-[min(560px,calc(100svh-210px))] w-full max-w-[920px] md:mt-10 md:h-[clamp(340px,calc(100svh-270px),440px)]">
             {stories.map((s, i) => (
               <div
                 key={s.name}

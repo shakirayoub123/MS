@@ -1,57 +1,37 @@
-/* Two rows of logo tiles drifting in opposite directions. */
-.viewport {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.track {
-  display: flex;
-  width: max-content;
-  animation: slide var(--duration) linear infinite;
-  animation-direction: var(--direction);
-}
-.viewport:hover .track {
-  animation-play-state: paused;
-}
-.set {
-  display: flex;
-  gap: 30px;
-  padding-right: 30px;
-}
-@keyframes slide {
-  to { transform: translateX(-50%); }
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 182px;
-  height: 154px;
-  flex-shrink: 0;
-  border-radius: 24px;
-  border: 1px solid var(--tile-border);
-  background: var(--tile-bg);
-  transition: border-color 0.3s ease, transform 0.3s ease;
-}
-.tile:hover {
-  border-color: var(--tile-border-hover);
-  transform: translateY(-3px);
-}
-
+/* "The tools we build with" — grey tray holding a 6×2 grid of white tool cards. */
 .section {
-  --tile-bg: #ffffff;
-  --tile-border: rgba(0, 0, 0, 0.08);
-  --tile-border-hover: rgba(1, 0, 70, 0.35);
+  --tray: #e9e9e5;
+  --tool-card: #ffffff;
+  --tool-ring: #e1e1dc;
+  --tool-sub: #666663;
 }
 :global([data-theme="dark"]) .section {
-  --tile-bg: rgba(255, 255, 255, 0.04);
-  --tile-border: rgba(255, 255, 255, 0.16);
-  --tile-border-hover: rgba(140, 150, 255, 0.6);
+  --tray: rgba(255, 255, 255, 0.05);
+  --tool-card: #0c0c14;
+  --tool-ring: rgba(255, 255, 255, 0.08);
+  --tool-sub: #a9a9cf;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .track { animation: none; }
+.tray {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--tray);
 }
+@media (min-width: 768px) { .tray { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .tray { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 148px;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--tool-card);
+  box-shadow: 0 0 0 1px var(--tool-ring);
+}
+
+.sub { color: var(--tool-sub); }

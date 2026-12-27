@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Geist_Mono, Instrument_Serif, Inter, Nothing_You_Could_Do } from "next/font/google";
+import { Geist_Mono, Instrument_Serif, Inter, Nothing_You_Could_Do, Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -45,6 +45,13 @@ const hand = Nothing_You_Could_Do({
   display: "swap",
 });
 
+const poppins = Poppins({
+  weight: "500",
+  subsets: ["latin"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
@@ -60,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${generalSans.variable} ${inter.variable} ${mono.variable} ${serif.variable} ${hand.variable} h-full`}
+      className={`${generalSans.variable} ${inter.variable} ${mono.variable} ${serif.variable} ${hand.variable} ${poppins.variable} h-full`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

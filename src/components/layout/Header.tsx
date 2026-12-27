@@ -10,8 +10,8 @@ import MegaMenu from "./MegaMenu";
 import { ChevronDown, Globe, Check, Menu, Close } from "@/components/icons";
 import { mainNav, pagesMenu } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
+import Button from "@/components/ui/Button";
 import { industries } from "@/data/industries";
-import GlowButton from "@/components/ui/GlowButton";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -42,7 +42,7 @@ export default function Header() {
           <Logo />
 
           {/* Center links */}
-          <ul className="ml-auto hidden items-center gap-7 lg:flex">
+          <ul className="ml-auto hidden items-center gap-5 lg:flex xl:gap-7">
             {mainNav.map((item) => (
               <li key={item.label}>
                 <NavLink href={item.href}>{item.label}</NavLink>
@@ -64,9 +64,9 @@ export default function Header() {
           </ul>
 
           {/* Right actions */}
-          <div className="ml-auto flex items-center lg:ml-10 xl:ml-[124px]">
+          <div className="ml-auto flex items-center xl:ml-[124px]">
             <div className="mr-3 hidden lg:block">
-              <Dropdown label="Language" align="right" trigger={<><Globe /> English <ChevronDown /></>}>
+              <Dropdown label="Language" align="right" trigger={<><Globe /> <span className="hidden xl:inline">English</span> <ChevronDown /></>}>
                 <div className="w-40">
                   <button className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-[15px] font-medium hover:bg-background">
                     English <Check className="text-accent" />
@@ -79,9 +79,9 @@ export default function Header() {
 
             {/* wrapper handles visibility: the button's own CSS sets display */}
             <span className="hidden sm:block">
-              <GlowButton href={siteConfig.bookingUrl} size="sm">
-                Book a free call
-              </GlowButton>
+              <Button href={siteConfig.bookingUrl} size="sm">
+                Speak to an expert
+              </Button>
             </span>
 
             <button
@@ -128,9 +128,9 @@ export default function Header() {
               ))}
             </ul>
             <div className="mt-3 sm:hidden">
-              <GlowButton href={siteConfig.bookingUrl} className="w-full">
-                Book a free call
-              </GlowButton>
+              <Button href={siteConfig.bookingUrl} className="w-full">
+                Speak to an expert
+              </Button>
             </div>
           </div>
         )}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import GlowButton from "@/components/ui/GlowButton";
+import Button from "@/components/ui/Button";
 
 /** Newsletter signup. TODO: connect to your email provider (Mailchimp, etc.). */
 export default function NewsletterForm() {
@@ -17,7 +17,7 @@ export default function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-5 flex max-w-[520px] gap-3">
+    <form onSubmit={onSubmit} className="mt-5 flex max-w-[400px] items-center gap-2">
       <label htmlFor="newsletter-email" className="sr-only">
         Email address
       </label>
@@ -26,9 +26,9 @@ export default function NewsletterForm() {
         type="email"
         required
         placeholder="Your email"
-        className="h-14 min-w-0 flex-1 rounded-full border border-border bg-card px-5 text-[17px] text-foreground outline-none placeholder:text-muted focus:border-[#4f46e5]"
+        className="h-12 min-w-0 flex-1 rounded-full border border-border bg-card px-4 text-[15px] text-foreground outline-none placeholder:text-muted focus:border-[#4f46e5]"
       />
-      <GlowButton type="submit">Subscribe</GlowButton>
+      <Button type="submit">Subscribe</Button>
     </form>
   );
 }

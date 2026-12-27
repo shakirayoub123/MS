@@ -1,5 +1,6 @@
 import Link from "next/link";
 import s from "./LatestBlogs.module.css";
+import Button from "@/components/ui/Button";
 
 // Placeholder posts — link these to real articles under /blog/[slug].
 const posts = [
@@ -42,19 +43,11 @@ export default function LatestBlogs() {
 
         <div className="mt-3 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <h2 className="heading-section max-w-[860px]">
-            Notes on design, brand building, and the details that make digital experiences feel considered.
+            Ideas on design, branding and growth.
           </h2>
-          <Link
-            href="/blog"
-            className={`inline-flex shrink-0 items-center gap-3 py-[17px] pl-[26px] pr-6 text-[16px] font-medium leading-4 tracking-[-0.015em] ${s.pill} ${s.btn}`}
-          >
-            Read the journal
-            <span className={`flex gap-1 ${s.dots}`} aria-hidden>
-              <span style={{ background: "#f25c2a" }} />
-              <span style={{ background: "#f5916b" }} />
-              <span style={{ background: "#f9c3ad" }} />
-            </span>
-          </Link>
+          <span className="shrink-0">
+            <Button href="/blog">Read the journal</Button>
+          </span>
         </div>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -71,8 +64,8 @@ export default function LatestBlogs() {
                   <span className={s.spark} aria-hidden>✷</span>
                   {p.read}
                 </p>
-                <h3 className="heading-card mt-2.5 max-w-[270px]">{p.title}</h3>
-                <p className="text-body mt-2.5 max-w-[300px]">{p.excerpt}</p>
+                <h3 className="mt-2.5 max-w-[260px] text-[26px] font-normal leading-[30px] tracking-[-0.03em] text-foreground">{p.title}</h3>
+                <p className="mt-2.5 max-w-[310px] text-[16px] leading-[24.8px] tracking-[-0.008em] text-muted">{p.excerpt}</p>
               </div>
             </Link>
           ))}

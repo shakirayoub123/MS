@@ -76,7 +76,7 @@ export default function ClientLogos() {
       </div>
 
       {/* Ticker rows (edges fade out) */}
-      <div className={`mx-auto mt-14 max-w-[1200px] ${styles.rows}`}>
+      <div className={`mx-auto mt-10 max-w-[1200px] ${styles.rows}`}>
         {rows.map((row, r) => (
           <div
             key={r}

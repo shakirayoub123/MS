@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { siteConfig } from "@/data/site";
-import GlowButton from "@/components/ui/GlowButton";
+import Button from "@/components/ui/Button";
 import s from "./FAQ.module.css";
 import SectionHeader from "@/components/ui/SectionHeader";
 
@@ -57,9 +57,9 @@ export default function FAQ() {
               <span className="size-1.5 rounded-full bg-[#3ea65a]" />
               Usually replies within an hour
             </p>
-            <GlowButton href={siteConfig.bookingUrl} size="sm" className="mt-5">
+            <Button href={siteConfig.bookingUrl} className="mt-5">
               Book a free strategy call
-            </GlowButton>
+            </Button>
           </div>
         </div>
 

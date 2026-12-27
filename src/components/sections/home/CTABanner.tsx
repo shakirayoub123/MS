@@ -1,5 +1,5 @@
 import { siteConfig } from "@/data/site";
-import GlowButton from "@/components/ui/GlowButton";
+import Button from "@/components/ui/Button";
 
 export default function CTABanner() {
   return (
@@ -29,9 +29,9 @@ export default function CTABanner() {
               Tell me what you’re building, what you want to improve, or where you’re feeling stuck. I’ll help you find a
               clear next step.
             </p>
-            <GlowButton href={siteConfig.bookingUrl} className="mt-8">
+            <Button href={siteConfig.bookingUrl} className="mt-8">
               Start a Conversation
-            </GlowButton>
+            </Button>
           </div>
         </div>
       </div>
