@@ -40,7 +40,7 @@ export default function LatestBlogs() {
           Journal
         </span>
 
-        <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="mt-3 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <h2 className="heading-section max-w-[860px]">
             Notes on design, brand building, and the details that make digital experiences feel considered.
           </h2>

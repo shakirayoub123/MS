@@ -97,3 +97,54 @@ body {
     .text-lead { font-size: 18px; line-height: 27px; }
   }
 }
+
+/* ---------- Section header (eyebrow → heading → description) ----------
+   Use <SectionHeader /> or these classes so every section has identical spacing:
+   eyebrow → heading: 12px · heading → description: 8px                       */
+@layer components {
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .section-head[data-align="center"] {
+    align-items: center;
+    text-align: center;
+  }
+  .section-head > * { margin: 0; }
+  .section-head > * + .heading-section { margin-top: 12px; }
+  .section-head > * + .text-lead { margin-top: 8px; }
+
+  /* eyebrow: mono label with brand-blue dot */
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 15.6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .section-eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #2624fa;
+  }
+  /* eyebrow: bordered tag */
+  .section-badge {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 14px;
+    line-height: 16.8px;
+    color: var(--foreground);
+  }
+}

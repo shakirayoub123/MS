@@ -4,6 +4,7 @@ import { useState } from "react";
 import { siteConfig } from "@/data/site";
 import GlowButton from "@/components/ui/GlowButton";
 import s from "./FAQ.module.css";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 const faqs = [
   { q: "How much of my time does this take?", a: "About one hour a week: a 30-minute shoot plan call and quick approvals in a shared board." },
@@ -24,15 +25,19 @@ export default function FAQ() {
       <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[400px_1fr] lg:gap-16">
         {/* left — stays in view while the questions scroll (like the reference) */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <svg viewBox="0 0 24 24" width={22} height={22} className="text-[#f06a2b]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
-            <path d="M12 3v6M5 7l4 4M3 14h5" />
-          </svg>
-          <h2 className="heading-section mt-6">
-            Questions, <span className="font-serif font-normal italic tracking-[-0.02em] text-[1.08em]">answered</span>
-          </h2>
-          <p className="text-lead mt-4">
-            Everything brands ask before their first shoot. Still curious? Ask a strategist, not a sales rep.
-          </p>
+          <SectionHeader
+            eyebrow={
+            <svg viewBox="0 0 24 24" width={22} height={22} className="text-[#f06a2b]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+              <path d="M12 3v6M5 7l4 4M3 14h5" />
+            </svg>
+            }
+            title={
+              <>
+                Questions, <span className="font-serif font-normal italic tracking-[-0.02em] text-[1.08em]">answered</span>
+              </>
+            }
+            description="Everything brands ask before their first shoot. Still curious? Ask a strategist, not a sales rep."
+          />
 
           <div className={`mt-6 rounded-3xl p-[26px] ${s.card}`}>
             <div className="flex items-start justify-between gap-3">

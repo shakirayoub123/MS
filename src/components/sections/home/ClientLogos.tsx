@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import styles from "./ClientLogos.module.css";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 type Client = {
   name: string;
@@ -64,19 +65,14 @@ export default function ClientLogos() {
   return (
     <section id="clients" aria-label="Our clients" className="px-4 py-24">
       <div className="mx-auto max-w-[1200px]">
-        {/* Label */}
-        <p className="flex items-center justify-center gap-2 font-mono text-[12px] font-medium uppercase leading-[15.6px] tracking-[0.04em] text-[#707070] dark:text-muted">
-          <span className="size-2 rounded-full bg-[#2624fa]" />
-          Our clients
-        </p>
-
-        {/* Headline + description */}
-        <h2 className="heading-section mt-6 text-center lg:whitespace-nowrap">
-          Trusted by Businesses Across Industries.
-        </h2>
-        <p className="text-lead mx-auto mt-5 max-w-[640px] text-center lg:max-w-none lg:whitespace-nowrap">
-          Trusted by businesses worldwide to deliver impactful digital solutions and lasting partnerships.
-        </p>
+        <SectionHeader
+          align="center"
+          eyebrow="Our clients"
+          title="Trusted by Businesses Across Industries."
+          titleClassName="lg:whitespace-nowrap"
+          description="Trusted by businesses worldwide to deliver impactful digital solutions and lasting partnerships."
+          descriptionClassName="max-w-[640px] lg:max-w-none lg:whitespace-nowrap"
+        />
       </div>
 
       {/* Ticker rows (edges fade out) */}

@@ -3,7 +3,6 @@ import ClientLogos from "@/components/sections/home/ClientLogos";
 import ServicesGrid from "@/components/sections/home/ServicesGrid";
 import Testimonials from "@/components/sections/home/Testimonials";
 import ClientReels from "@/components/sections/home/ClientReels";
-import WrittenReviews from "@/components/sections/home/WrittenReviews";
 import ToolsMarquee from "@/components/sections/home/ToolsMarquee";
 import FAQ from "@/components/sections/home/FAQ";
 import LatestBlogs from "@/components/sections/home/LatestBlogs";
@@ -17,7 +16,6 @@ export default function Home() {
       <ServicesGrid />
       <Testimonials />
       <ClientReels />
-      <WrittenReviews />
       <ToolsMarquee />
       <LatestBlogs />
       <FAQ />

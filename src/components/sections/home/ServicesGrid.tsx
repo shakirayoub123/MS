@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import s from "./ServicesGrid.module.css";
 import CodeTyper from "./services/CodeTyper";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 /* ---------- window chrome ---------- */
 function Window({ children }: { children: ReactNode }) {
@@ -127,13 +128,13 @@ export default function ServicesGrid() {
   return (
     <section id="services" className={`px-4 py-24 ${s.section}`}>
       <div className="mx-auto max-w-[1200px]">
-        <span className={s.badge}>Process</span>
-        <h2 className="heading-section mt-5">
-          Your path to excellence
-        </h2>
-        <p className="text-lead mt-4 max-w-[600px]">
-          A simple, effective approach to deliver excellence.
-        </p>
+        <SectionHeader
+          eyebrow="Process"
+          eyebrowStyle="badge"
+          title="Your path to excellence"
+          description="A simple, effective approach to deliver excellence."
+          descriptionClassName="max-w-[600px]"
+        />
 
         <div className="mt-[60px] grid gap-[30px] md:grid-cols-3">
           {steps.map((st) => (

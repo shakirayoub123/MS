@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import s from "./ClientReels.module.css";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 type Testimonial = {
   id: string;
@@ -133,13 +134,13 @@ export default function ClientReels() {
   return (
     <section id="testimonials-video" aria-label="Client video testimonials" className="py-20">
       <div className="mx-auto mb-[60px] max-w-[1200px] px-4">
-        <span className="inline-flex rounded-md border border-border bg-card px-2.5 py-[5px] text-[14px] leading-[16.8px] text-foreground">
-          Client testimonials
-        </span>
-        <h2 className="heading-section mt-5">Loved by creators and brands</h2>
-        <p className="text-lead mt-4 max-w-[600px]">
-          Real stories from the people we help show up, stand out, and grow online. Tap any video to watch with sound.
-        </p>
+        <SectionHeader
+          eyebrow="Client testimonials"
+          eyebrowStyle="badge"
+          title="Loved by creators and brands"
+          description="Real stories from the people we help show up, stand out, and grow online. Tap any video to watch with sound."
+          descriptionClassName="max-w-[600px]"
+        />
       </div>
 
       <div ref={rootRef} className={s.viewport}>
