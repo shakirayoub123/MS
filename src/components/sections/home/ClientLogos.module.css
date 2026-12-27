@@ -5,7 +5,10 @@
   gap: 12px;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  /* the mask isolates this block, so give the logos a solid backdrop to blend into */
+  background: var(--background);
 }
+:global([data-theme="dark"]) .rows { background: #000; }
 
 .row {
   display: flex;
@@ -37,27 +40,38 @@
   align-items: center;
   gap: 10px;
   height: 64px;
-  padding: 0 22px;
-  border-radius: 9999px;
-  background: #ffffff; /* logos are made for light backgrounds, keep white in dark mode too */
-  box-shadow: 0 0 0 1px rgba(17, 17, 17, 0.05), 0 8px 20px -14px rgba(20, 20, 20, 0.25);
+  padding: 0 26px;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  color: #141414;
+  color: var(--foreground);
+}
+.logo,
+.mark {
+  object-fit: contain;
+  /* drop each logo's white background into the page (no white boxes) */
+  mix-blend-mode: multiply;
+  transition: opacity 0.3s ease;
 }
 .logo {
   height: 40px;
   width: auto;
   max-width: 150px;
-  object-fit: contain;
 }
 .mark {
   height: 44px;
   width: 44px;
-  object-fit: contain;
 }
+.invert { filter: invert(1); } /* white logo → dark on the light page */
+
+/* dark mode: flip light logos to light-on-dark (keeping their hues) and screen out the black */
+:global([data-theme="dark"]) .logo,
+:global([data-theme="dark"]) .mark {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+:global([data-theme="dark"]) .invert { filter: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .track { animation: none; }

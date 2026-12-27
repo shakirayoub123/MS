@@ -19,10 +19,21 @@ export default function HorizontalPin({ header, children }: { header: ReactNode;
   const outerRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(false);
+  const [stickyH, setStickyH] = useState(0);
+
+  // measure the pinned block so the pin works at any window height / zoom level
+  useEffect(() => {
+    const el = stickyRef.current;
+    if (!el || !pinned) return;
+    const ro = new ResizeObserver(() => setStickyH(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [pinned]);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px) and (min-height: 700px)");
+    const mq = window.matchMedia("(min-width: 1024px)");
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setPinned(mq.matches && !rm.matches);
     sync();
@@ -75,8 +86,13 @@ export default function HorizontalPin({ header, children }: { header: ReactNode;
   }, [pinned]);
 
   return (
-    <div ref={outerRef} style={pinned ? { height: `calc(100vh + ${PIN}px)` } : undefined}>
-      <div className={pinned ? "sticky top-0 flex h-screen flex-col px-4 pt-24" : "px-4 py-24"}>
+    <div ref={outerRef} style={pinned ? { height: stickyH + PIN } : undefined}>
+      <div
+        ref={stickyRef}
+        className={pinned ? "sticky px-4 py-24" : "px-4 py-24"}
+        // stick at the top; if the block is taller than the window, stick once its bottom is in view
+        style={pinned ? { top: `min(0px, calc(100vh - ${stickyH}px))` } : undefined}
+      >
         <div className="mx-auto w-full max-w-[1200px]">
           {header}
           <div

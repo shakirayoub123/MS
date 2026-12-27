@@ -7,7 +7,7 @@ type Client = {
   logo: string;
   /** Logo is only a symbol → show the client name next to it. */
   withName?: boolean;
-  /** White logo → flip to dark so it shows on the white pill. */
+  /** White logo → flip to dark on the light page (left as-is in dark mode). */
   invert?: boolean;
 };
 
@@ -53,8 +53,7 @@ function Pill({ c }: { c: Client }) {
         src={c.logo}
         alt={c.name === "Client" ? "Client logo" : c.name}
         loading="lazy"
-        className={c.withName ? styles.mark : styles.logo}
-        style={c.invert ? { filter: "invert(1)" } : undefined}
+        className={`${c.withName ? styles.mark : styles.logo} ${c.invert ? styles.invert : ""}`}
       />
       {c.withName && <span>{c.name}</span>}
     </li>
