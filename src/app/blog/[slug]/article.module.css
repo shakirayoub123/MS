@@ -1,0 +1,190 @@
+/* Journal article — layout matched to Orvena's article page, in Mir Web colours. */
+.page {
+  --pill: #eae4d8;
+  --rule: #e2dcd0;
+  --body: #3d3f49;
+  --meta: #858792;
+}
+:global([data-theme="dark"]) .page {
+  --pill: rgba(255, 255, 255, 0.08);
+  --rule: rgba(255, 255, 255, 0.1);
+  --body: #c4c6d6;
+  --meta: #9a9cb0;
+}
+
+/* header pills */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 18px 0 20px;
+  border-radius: 9999px;
+  background: var(--pill);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+  transition: transform 0.3s ease;
+}
+.back:hover { transform: translateY(-1px); }
+.dots { display: inline-flex; gap: 3px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: #139ce7; }
+.dots i:nth-child(2) { background: #71c4f1; }
+.dots i:nth-child(3) { background: #b8e1f8; }
+.back:hover .dots i { animation: hop 0.6s ease-in-out infinite; }
+.back:hover .dots i:nth-child(2) { animation-delay: 0.1s; }
+.back:hover .dots i:nth-child(3) { animation-delay: 0.2s; }
+@keyframes hop { 50% { transform: translateY(-3px); } }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 22px;
+  min-width: 220px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0a0a45 0%, #0e7fc6 100%);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  transform: rotate(-3deg);
+}
+
+.title {
+  margin: 28px auto 0;
+  max-width: 760px;
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--foreground);
+}
+.meta {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--meta);
+}
+.spark { color: #139ce7; }
+
+/* hero */
+.hero { position: relative; }
+.heroBack {
+  position: absolute;
+  inset: 2% -1.2% -2% -1.2%;
+  border-radius: 34px;
+  background: linear-gradient(120deg, #0a0a45 0%, #0e7fc6 60%, #139ce7 100%);
+  transform: rotate(-2deg);
+}
+.heroImg {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1297 / 662;
+  object-fit: cover;
+  border-radius: 34px;
+  transform: rotate(1.5deg);
+  box-shadow: 0 30px 60px -30px rgba(1, 0, 70, 0.45);
+}
+
+/* article body */
+.lead {
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+}
+.rule { margin: 28px 0 40px; border: 0; border-top: 1px solid var(--rule); }
+.h2 {
+  margin: 40px 0 18px;
+  font-size: 34px;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  color: var(--foreground);
+}
+.p {
+  margin-bottom: 22px;
+  font-size: 19px;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  color: var(--body);
+}
+.quote {
+  margin-top: 36px;
+  padding-left: 18px;
+  border-left: 3px solid #139ce7;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+/* CTA card */
+.cta {
+  position: relative;
+  padding: 36px 32px 34px;
+  border-radius: 28px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(80% 120% at 0% 0%, rgba(38, 36, 250, 0.35) 0%, transparent 55%),
+    linear-gradient(120deg, #020364 0%, #010046 45%, #04052a 100%);
+}
+.ctaSpark { font-size: 26px; line-height: 1; color: #139ce7; }
+.ctaTitle {
+  margin-top: 14px;
+  max-width: 620px;
+  font-size: clamp(26px, 3.2vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+
+/* more posts */
+.keep {
+  display: inline-flex;
+  align-items: center;
+  height: 39px;
+  min-width: 248px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  background: var(--pill);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+.moreTitle {
+  margin-top: 10px;
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  color: var(--foreground);
+}
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s ease;
+}
+.all:hover { text-decoration-color: currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  .back:hover .dots i { animation: none; }
+}

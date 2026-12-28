@@ -27,9 +27,9 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 300px;
+  width: 260px;
   flex-shrink: 0;
-  padding: 12px;
+  padding: 10px;
   border-radius: 26px;
   background: var(--reel-bg);
   border: 1px solid var(--reel-border);
@@ -47,9 +47,10 @@
 .media { position: relative; }
 .frame {
   position: relative;
-  height: 400px;
+  /* natural portrait shape so the videos aren't squashed/cropped */
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 16px;
   background: #111;
 }
 .video {
@@ -58,6 +59,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%; /* keep faces in frame */
 }
 .hit { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
 .hit:focus-visible { outline: 2px solid #139ce7; outline-offset: -2px; border-radius: inherit; }
@@ -65,21 +67,21 @@
 /* notch: a card-coloured circle overlapping the video's bottom-left corner */
 .notch {
   position: absolute;
-  left: -12px;
-  bottom: -12px;
+  left: -10px;
+  bottom: -10px;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 76px;
-  height: 76px;
+  width: 64px;
+  height: 64px;
   border-radius: 9999px;
   background: var(--reel-bg);
 }
 .mute {
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
+  width: 42px;
+  height: 42px;
   border-radius: 9999px;
   color: #fff;
   background-image: linear-gradient(90deg, #0a0a45 0%, #0e7fc6 50%, #0a0a45 100%);
@@ -93,26 +95,26 @@
 .foot {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 22px 6px 8px;
+  gap: 10px;
+  padding: 16px 6px 4px;
 }
 .logo {
-  height: 36px;
+  height: 30px;
   width: auto;
-  max-width: 150px;
+  max-width: 130px;
   object-fit: contain;
   object-position: left center;
 }
 :global([data-theme="dark"]) .logo {
   /* logos are made for light backgrounds: sit them on a small white plate in dark mode */
-  height: 44px;
-  padding: 4px 10px;
+  height: 36px;
+  padding: 3px 8px;
   border-radius: 10px;
   background: #fff;
 }
 .person {
   align-self: flex-end;
-  font-size: 22px;
+  font-size: 19px;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--reel-ink);

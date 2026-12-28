@@ -14,7 +14,7 @@ type Testimonial = {
   duration: string;
 };
 
-// Real client video testimonials (compressed for web: full clip + poster). Videos play on hover only.
+// Real client video testimonials: hovering a card loops a silent 6s preview; the speaker switches to the full clip with sound.
 // Only t03 (Seven Studios) is confirmed. Every other person/company pairing below is a PLACEHOLDER
 // (names invented, logos borrowed from our client list) — replace with the real speaker + company before launch.
 const testimonials: Testimonial[] = [
@@ -38,28 +38,40 @@ function ReelCard({ t, onOpen }: { t: Testimonial; onOpen: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
 
-  // play only while hovered; reset when the pointer leaves
+  // play only while hovered (silent preview loop); the speaker swaps to the full video with sound
   const start = () => {
     const v = videoRef.current;
     if (!v) return;
     v.preload = "auto";
-    v.muted = muted;
     v.play().catch(() => {});
   };
   const stop = () => {
     const v = videoRef.current;
     if (!v) return;
     v.pause();
+    if (!muted) {
+      // leaving the card ends the sound version and goes back to the silent preview
+      v.src = src(t.id, "preview");
+      v.muted = true;
+      setMuted(true);
+    }
     v.currentTime = 0;
   };
   const toggleMute = (e: ReactMouseEvent) => {
     e.stopPropagation();
     const v = videoRef.current;
-    const next = !muted;
-    setMuted(next);
-    if (v) {
-      v.muted = next;
-      if (v.paused) v.play().catch(() => {});
+    if (!v) return;
+    if (muted) {
+      v.src = src(t.id, "full");
+      v.muted = false;
+      v.currentTime = 0;
+      v.play().catch(() => {});
+      setMuted(false);
+    } else {
+      v.src = src(t.id, "preview");
+      v.muted = true;
+      v.play().catch(() => {});
+      setMuted(true);
     }
   };
 
@@ -70,7 +82,7 @@ function ReelCard({ t, onOpen }: { t: Testimonial; onOpen: () => void }) {
           <video
             ref={videoRef}
             className={s.video}
-            src={src(t.id, "full")}
+            src={src(t.id, "preview")}
             poster={src(t.id, "poster")}
             muted
             loop
@@ -85,12 +97,12 @@ function ReelCard({ t, onOpen }: { t: Testimonial; onOpen: () => void }) {
         <span className={s.notch}>
           <button type="button" onClick={toggleMute} className={s.mute} aria-label={muted ? "Unmute video" : "Mute video"} aria-pressed={!muted}>
             {muted ? (
-              <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <svg viewBox="0 0 24 24" width={17} height={17} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M11 5 6 9H3v6h3l5 4V5z" />
                 <path d="m22 9-6 6M16 9l6 6" />
               </svg>
             ) : (
-              <svg viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <svg viewBox="0 0 24 24" width={17} height={17} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M11 5 6 9H3v6h3l5 4V5z" />
                 <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
               </svg>
@@ -142,18 +154,18 @@ export default function ClientReels() {
   const rootRef = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setActive(null), []);
 
-  // pause any hover preview while the lightbox is open
+  // pause any playing video while the lightbox is open
   useEffect(() => {
     const vids = rootRef.current?.querySelectorAll<HTMLVideoElement>("video[data-reel]") ?? [];
     if (active) vids.forEach((v) => v.pause());
   }, [active]);
 
-  // one set = 11 reels × (300 + 40) px; at 40px/s
-  const duration = `${(testimonials.length * 340) / 40}s`;
+  // one set = 11 reels × (260 + 40) px; at 40px/s
+  const duration = `${(testimonials.length * 300) / 40}s`;
 
   return (
-    <section id="testimonials-video" aria-label="Client video testimonials" className="py-20">
-      <div className="mx-auto mb-[60px] max-w-[1200px] px-4">
+    <section id="testimonials-video" aria-label="Client video testimonials" className="py-16">
+      <div className="mx-auto mb-10 max-w-[1200px] px-4">
         <SectionHeader
           eyebrow="Client testimonials"
           eyebrowStyle="badge"

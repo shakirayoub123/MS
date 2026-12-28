@@ -7,6 +7,7 @@ import ThemeToggle from "./ThemeToggle";
 import Dropdown from "./Dropdown";
 import NavLink, { Underline } from "./NavLink";
 import MegaMenu from "./MegaMenu";
+import { useAutoHide } from "./useAutoHide";
 import { ChevronDown, Globe, Check, Menu, Close } from "@/components/icons";
 import { mainNav, pagesMenu } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
@@ -16,6 +17,8 @@ import { industries } from "@/data/industries";
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const hidden = useAutoHide(headerRef);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // hover intent: open immediately, close after a short delay
@@ -36,7 +39,14 @@ export default function Header() {
   }, [megaOpen]);
 
   return (
-    <header className="sticky top-0 z-50 px-4 pt-[15px]">
+    // Moves with `transform` only, so hiding it never shifts the page. -150% also clears the shadow.
+    <header
+      ref={headerRef}
+      data-hidden={hidden}
+      className={`sticky top-0 z-50 px-4 pt-[15px] transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        hidden ? "pointer-events-none -translate-y-[150%]" : "translate-y-0"
+      }`}
+    >
       <nav className="relative mx-auto max-w-[1180px] rounded-2xl border border-border bg-card shadow-[0_10px_30px_-14px_rgba(0,0,0,0.14)]">
         <div className="flex h-[60px] items-center pl-5 pr-[7px]">
           <Logo />

@@ -33,7 +33,7 @@ const link =
 
 export default function Footer() {
   return (
-    <footer className="mt-10 border-t border-foreground/10 px-4 pb-10 sm:px-[70px]">
+    <footer className="mt-10 border-t border-foreground/15 px-4 pb-10 sm:px-[70px]">
       <div className="mx-auto max-w-[1300px]">
         <div className="mt-12 grid gap-12 md:grid-cols-2 lg:mt-14 lg:grid-cols-[minmax(0,480fr)_minmax(0,284fr)_minmax(0,284fr)_252fr] lg:gap-0">
           {/* brand + newsletter */}
@@ -94,7 +94,7 @@ export default function Footer() {
         </div>
 
         {/* bottom bar */}
-        <div className="mt-[60px] flex flex-col gap-6 border-t border-border pt-[22px] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-[60px] flex flex-col gap-6 border-t border-foreground/15 pt-[22px] sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] leading-[21px] text-muted">
             © {COPYRIGHT_YEAR} {siteConfig.name}. All rights reserved.
           </p>

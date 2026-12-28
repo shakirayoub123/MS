@@ -18,7 +18,7 @@ export default function ToolsStage({ className, children }: { className?: string
     const stage = ref.current;
     if (!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const rows = Array.from(stage.children) as HTMLElement[];
+    const rows = Array.from(stage.querySelectorAll<HTMLElement>("[data-row]"));
     const rates = rows.map(() => 1);
     let hovered = -1;
     let boost = 0;

@@ -1,0 +1,78 @@
+/* Team — the header is the shared <SectionHeader />, same as every other section.
+   Cards are measured from the reference at 1280 / 810 / 390px. */
+.section {
+  max-width: 1232px; /* 1200px content, like the other sections */
+  margin: 0 auto;
+  padding: 96px 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 48px;
+}
+.card {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #101012;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card:hover { transform: translateY(-6px); }
+/* thin outline on top of the photo */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.info {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 14px;
+  background: linear-gradient(rgba(16, 16, 18, 0) 45%, rgba(16, 16, 18, 0.92) 100%);
+}
+.info h3 {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+.info p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (min-width: 810px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .card { height: 320px; }
+  .info h3 { font-size: 18px; }
+}
+@media (min-width: 1200px) {
+  .card { height: 380px; }
+  .info { padding: 20px; }
+  .info h3 { font-size: 19px; }
+}
+
+/* entrance (see InView) */
+[data-inview="wait"] .card { opacity: 0; }
+[data-inview="play"] .card {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.08s) backwards;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  [data-inview] .card { opacity: 1; animation: none; }
+}

@@ -61,7 +61,10 @@ export default function HorizontalPin({ header, children }: { header: ReactNode;
 
     const apply = (animate: boolean) => {
       raf = 0;
-      const goal = -outer.getBoundingClientRect().top > TRIGGER ? 1 : 0;
+      // where the block starts sticking (0, or higher up when it's taller than the window)
+      const h = stickyRef.current?.offsetHeight ?? 0;
+      const pinStart = Math.min(0, window.innerHeight - h);
+      const goal = pinStart - outer.getBoundingClientRect().top > TRIGGER ? 1 : 0;
       if (goal === shown) return;
       shown = goal;
       row.style.transition = animate ? `transform ${DURATION}ms ${EASING}` : "none";

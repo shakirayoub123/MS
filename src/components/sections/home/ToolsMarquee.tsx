@@ -68,21 +68,30 @@ const darkFix: Record<string, string> = {
   Meta: "#3b8dff",
 };
 
-const brandVars = (t: Tool) =>
-  ({
-    "--brand-light": lightFix[t.name] ?? `#${t.icon.hex}`,
-    "--brand-dark": darkFix[t.name] ?? `#${t.icon.hex}`,
-  }) as CSSProperties;
+const brandVars = (t: Tool) => {
+  const light = lightFix[t.name] ?? `#${t.icon.hex}`;
+  const dark = darkFix[t.name] ?? `#${t.icon.hex}`;
+  return {
+    "--brand-light": light,
+    "--brand-dark": dark,
+    // hover light: black brands glow in the site's blue on the light theme (black would just look grey)
+    "--lit-light": light === INK ? "#0e7fc6" : light,
+    "--lit-dark": dark,
+  } as CSSProperties;
+};
 
 function Card({ t }: { t: Tool }) {
   return (
     <li className={s.card} style={brandVars(t)}>
-      <svg viewBox={t.viewBox ?? "0 0 24 24"} width={32} height={32} aria-hidden className={s.icon}>
-        <path d={t.icon.path} />
-      </svg>
-      <div className="mt-6">
-        <p className="text-[17px] font-medium leading-[22px] tracking-[-0.01em] text-foreground">{t.name}</p>
-        <p className={`mt-1 text-[14px] leading-[18.9px] ${s.sub}`}>{t.use}</p>
+      {/* the face grows on hover; the <li> keeps its place in the row */}
+      <div className={s.face}>
+        <svg viewBox={t.viewBox ?? "0 0 24 24"} aria-hidden className={s.icon}>
+          <path d={t.icon.path} />
+        </svg>
+        <div className={s.label}>
+          <p className="text-[17px] font-medium leading-[22px] tracking-[-0.01em] text-foreground">{t.name}</p>
+          <p className={`mt-1 text-[14px] leading-[18.9px] ${s.sub}`}>{t.use}</p>
+        </div>
       </div>
     </li>
   );
@@ -110,18 +119,20 @@ export default function ToolsMarquee() {
         </p>
 
         <ToolsStage className={`mt-[45px] ${s.tray}`}>
-          {rows.map((row, r) => (
-            <div key={r} className={s.row}>
-              {/* 2 copies so the loop never shows a gap */}
-              {[0, 1].map((copy) => (
-                <ul key={copy} className={s.track} aria-hidden={copy > 0}>
-                  {row.map((t) => (
-                    <Card key={t.name} t={t} />
-                  ))}
-                </ul>
-              ))}
-            </div>
-          ))}
+          <div className={s.rows}>
+            {rows.map((row, r) => (
+              <div key={r} data-row className={s.row} style={{ "--n": row.length } as CSSProperties}>
+                {/* 2 copies so the loop never shows a gap */}
+                {[0, 1].map((copy) => (
+                  <ul key={copy} className={s.track} aria-hidden={copy > 0}>
+                    {row.map((t) => (
+                      <Card key={t.name} t={t} />
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            ))}
+          </div>
         </ToolsStage>
       </div>
     </section>
