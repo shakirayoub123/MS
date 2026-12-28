@@ -1,9 +1,10 @@
 import PageHero from "@/components/sections/PageHero";
+import Page from "@/components/layout/Page";
 
 export default function TermsPage() {
   return (
-    <main>
+    <Page>
       <PageHero title="Terms" />
-    </main>
+    </Page>
   );
 }

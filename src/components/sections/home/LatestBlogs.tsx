@@ -1,3 +1,4 @@
+import InView from "@/components/ui/InView";
 import s from "./LatestBlogs.module.css";
 import Button from "@/components/ui/Button";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -19,11 +20,11 @@ export default function LatestBlogs() {
           </span>
         </div>
 
-        <div className="section-content grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <InView className="reveal-group section-content grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {posts.slice(0, 3).map((p) => (
             <BlogCard key={p.slug} p={p} />
           ))}
-        </div>
+        </InView>
       </div>
     </section>
   );

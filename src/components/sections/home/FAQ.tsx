@@ -1,5 +1,6 @@
 "use client";
 
+import InView from "@/components/ui/InView";
 import Image from "next/image";
 import { useState } from "react";
 import { siteConfig } from "@/data/site";
@@ -37,7 +38,7 @@ export default function FAQ() {
             description="Everything businesses ask before starting a project. Still curious? Ask a strategist, not a sales rep."
           />
 
-          <div className={`mt-6 rounded-3xl p-[26px] ${s.card}`}>
+          <InView className={`reveal mt-6 rounded-3xl p-[26px] ${s.card}`}>
             <div className="flex items-start justify-between gap-3">
               <Image
                 src="/images/team/founder.jpg"
@@ -59,11 +60,11 @@ export default function FAQ() {
             <Button href={siteConfig.bookingUrl} className="mt-5">
               Book a free strategy call
             </Button>
-          </div>
+          </InView>
         </div>
 
         {/* right: accordion */}
-        <div>
+        <InView className="reveal">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             const id = `faq-${i + 1}`;
@@ -96,7 +97,7 @@ export default function FAQ() {
               </div>
             );
           })}
-        </div>
+        </InView>
       </div>
     </section>
   );

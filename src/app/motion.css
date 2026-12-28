@@ -1,0 +1,58 @@
+/* ==========================================================================
+   MOTION — page transitions and section reveals for the whole site.
+   Smooth wheel scrolling lives in components/layout/SmoothScroll.tsx.
+   ========================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-time: 0.7s;
+  --reveal-distance: 20px;
+}
+
+/* sections reached through a same-page link get focus for keyboard users, without an outline */
+section[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- Section reveals ----------
+   <InView className="reveal">        the block fades in and slides up
+   <InView className="reveal-group">  its children do, one after another
+   Content already on screen, or without JS, is simply visible.            */
+[data-inview="wait"].reveal,
+[data-inview="wait"].reveal-group > * { opacity: 0; }
+[data-inview="play"].reveal,
+[data-inview="play"].reveal-group > * {
+  animation: reveal var(--reveal-time) var(--ease-out) backwards;
+}
+[data-inview="play"].reveal-group > :nth-child(2) { animation-delay: 0.08s; }
+[data-inview="play"].reveal-group > :nth-child(3) { animation-delay: 0.16s; }
+[data-inview="play"].reveal-group > :nth-child(n + 4) { animation-delay: 0.24s; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(var(--reveal-distance)); }
+}
+
+/* ---------- Page transitions ---------- */
+::view-transition { pointer-events: none; } /* the page stays clickable meanwhile */
+::view-transition-old(.page-out) { animation: page-fade 0.16s ease-in reverse both; }
+::view-transition-new(.page-in) {
+  animation:
+    page-fade 0.32s ease-out 0.1s both,
+    page-rise 0.5s var(--ease-out) 0.1s both;
+}
+@keyframes page-fade { from { opacity: 0; } }
+@keyframes page-rise { from { transform: translateY(14px); } }
+
+/* the navbar stays still while the page changes under it */
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-inview].reveal,
+  [data-inview].reveal-group > * { opacity: 1; animation: none; }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) { animation: none !important; }
+}
+@media print {
+  [data-inview].reveal,
+  [data-inview].reveal-group > * { opacity: 1; }
+}

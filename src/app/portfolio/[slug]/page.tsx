@@ -1,5 +1,6 @@
 import PageHero from "@/components/sections/PageHero";
 import { Suspense } from "react";
+import Page from "@/components/layout/Page";
 
 async function Detail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -9,10 +10,10 @@ async function Detail({ params }: { params: Promise<{ slug: string }> }) {
 
 export default function DetailPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <main>
+    <Page>
       <Suspense fallback={null}>
         <Detail params={params} />
       </Suspense>
-    </main>
+    </Page>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AboutHero from "@/components/sections/about/AboutHero";
 import Team from "@/components/sections/about/Team";
+import Page from "@/components/layout/Page";
 
 export const metadata: Metadata = {
   title: "About",
@@ -9,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main>
+    <Page>
       <AboutHero />
       <Team />
-    </main>
+    </Page>
   );
 }

@@ -7,10 +7,11 @@ import ToolsMarquee from "@/components/sections/home/ToolsMarquee";
 import FAQ from "@/components/sections/home/FAQ";
 import LatestBlogs from "@/components/sections/home/LatestBlogs";
 import CTABanner from "@/components/sections/home/CTABanner";
+import Page from "@/components/layout/Page";
 
 export default function Home() {
   return (
-    <main>
+    <Page>
       <Hero />
       <ClientLogos />
       <ServicesGrid />
@@ -20,6 +21,6 @@ export default function Home() {
       <LatestBlogs />
       <FAQ />
       <CTABanner />
-    </main>
+    </Page>
   );
 }

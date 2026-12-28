@@ -3,6 +3,7 @@ import Image from "next/image";
 import { siteConfig } from "@/data/site";
 import ContactForm from "./ContactForm";
 import s from "./contact.module.css";
+import Page from "@/components/layout/Page";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -19,7 +20,7 @@ const details = [
 
 export default function ContactPage() {
   return (
-    <main className="page-hero">
+    <Page className="page-hero">
       <div className="site-container grid gap-12 lg:grid-cols-[480px_1fr] lg:gap-[72px]">
         {/* left: intro + details */}
         <div>
@@ -61,6 +62,6 @@ export default function ContactPage() {
           <ContactForm />
         </div>
       </div>
-    </main>
+    </Page>
   );
 }

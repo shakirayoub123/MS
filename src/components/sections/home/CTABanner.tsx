@@ -1,15 +1,16 @@
+import InView from "@/components/ui/InView";
 import { siteConfig } from "@/data/site";
 import Button from "@/components/ui/Button";
 
 export default function CTABanner() {
   return (
     <section id="contact-cta" aria-label="Let's collaborate" className="site-section">
-      <div style={{
+      <InView style={{
           // brand navy (same family as the logo + glow button)
           background:
             "radial-gradient(80% 120% at 0% 0%, rgba(38,36,250,0.35) 0%, transparent 55%), linear-gradient(120deg, #020364 0%, #010046 45%, #04052a 100%)",
         }}
-        className="site-container relative overflow-hidden rounded-[28px] px-8 py-14 text-white sm:px-16 sm:py-[66px] md:min-h-[285px]">
+        className="reveal site-container relative overflow-hidden rounded-[28px] px-8 py-14 text-white sm:px-16 sm:py-[66px] md:min-h-[285px]">
         {/* decorative rings */}
         <span aria-hidden className="pointer-events-none absolute -right-[60px] -top-[130px] size-[260px] rounded-full border border-white/25" />
         <span aria-hidden className="pointer-events-none absolute -bottom-[260px] -right-[140px] size-[520px] rounded-full border border-white/20" />
@@ -34,7 +35,7 @@ export default function CTABanner() {
             </Button>
           </div>
         </div>
-      </div>
+      </InView>
     </section>
   );
 }

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Geist_Mono, Instrument_Serif, Inter, Nothing_You_Could_Do, Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import Particles from "@/components/layout/Particles";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/data/site";
@@ -68,13 +69,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       suppressHydrationWarning
-      className={`${generalSans.variable} ${inter.variable} ${mono.variable} ${serif.variable} ${hand.variable} ${poppins.variable} h-full`}
+      className={`${generalSans.variable} ${inter.variable} ${mono.variable} ${serif.variable} ${hand.variable} ${poppins.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-svh flex flex-col">
         <div aria-hidden className="bg-waves pointer-events-none fixed inset-0 -z-10 hidden dark:block" />
+        <SmoothScroll />
         <Particles />
         <Header />
         <div className="flex-1">{children}</div>

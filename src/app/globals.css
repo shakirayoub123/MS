@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./common.css"; /* spacing, widths and text styles shared by every page */
+@import "./motion.css"; /* page transitions and section reveals */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 

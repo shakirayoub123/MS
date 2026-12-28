@@ -1,5 +1,6 @@
 "use client";
 
+import InView from "@/components/ui/InView";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 import s from "./ClientReels.module.css";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -136,7 +137,7 @@ function Lightbox({ t, onClose }: { t: Testimonial; onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <div className={s.lightbox} role="dialog" aria-modal="true" aria-label={`${t.person}, ${t.company} testimonial`} onClick={onClose}>
+    <div data-lenis-prevent className={s.lightbox} role="dialog" aria-modal="true" aria-label={`${t.person}, ${t.company} testimonial`} onClick={onClose}>
       <div className={s.player} onClick={(e) => e.stopPropagation()}>
         <video src={src(t.id, "full")} poster={src(t.id, "poster")} controls autoPlay playsInline className="size-full object-contain" />
         <button ref={closeRef} type="button" onClick={onClose} className={s.close} aria-label="Close video">
@@ -177,17 +178,19 @@ export default function ClientReels() {
         </div>
       </div>
 
-      <div ref={rootRef} className={s.viewport}>
-        <div className={s.track} style={{ "--duration": duration } as CSSProperties}>
-          {[0, 1].map((copy) => (
-            <div key={copy} className={s.set} aria-hidden={copy > 0 ? true : undefined} inert={copy > 0 ? true : undefined}>
-              {testimonials.map((t) => (
-                <ReelCard key={t.id} t={t} onOpen={() => setActive(t)} />
-              ))}
-            </div>
-          ))}
+      <InView className="reveal">
+        <div ref={rootRef} className={s.viewport}>
+          <div className={s.track} style={{ "--duration": duration } as CSSProperties}>
+            {[0, 1].map((copy) => (
+              <div key={copy} className={s.set} aria-hidden={copy > 0 ? true : undefined} inert={copy > 0 ? true : undefined}>
+                {testimonials.map((t) => (
+                  <ReelCard key={t.id} t={t} onOpen={() => setActive(t)} />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </InView>
 
       {active && <Lightbox t={active} onClose={close} />}
     </section>

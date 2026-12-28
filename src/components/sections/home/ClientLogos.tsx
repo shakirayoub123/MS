@@ -1,3 +1,4 @@
+import InView from "@/components/ui/InView";
 import type { CSSProperties } from "react";
 import styles from "./ClientLogos.module.css";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -75,7 +76,7 @@ export default function ClientLogos() {
       </div>
 
       {/* Ticker rows (edges fade out) */}
-      <div className={`site-container section-content ${styles.rows}`}>
+      <InView className={`reveal site-container section-content ${styles.rows}`}>
         {rows.map((row, r) => (
           <div
             key={r}
@@ -92,7 +93,7 @@ export default function ClientLogos() {
             ))}
           </div>
         ))}
-      </div>
+      </InView>
     </section>
   );
 }

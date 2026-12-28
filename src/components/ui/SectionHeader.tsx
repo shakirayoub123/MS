@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import InView from "@/components/ui/InView";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -28,7 +29,7 @@ export default function SectionHeader({
   descriptionClassName,
 }: Props) {
   return (
-    <div className={cn("section-head", className)} data-align={align}>
+    <InView className={cn("section-head reveal", className)} data-align={align}>
       {eyebrow != null &&
         (typeof eyebrow === "string" ? (
           <p className={eyebrowStyle === "badge" ? "section-badge" : "section-eyebrow"}>{eyebrow}</p>
@@ -37,6 +38,6 @@ export default function SectionHeader({
         ))}
       <h2 className={cn("heading-section", titleClassName)}>{title}</h2>
       {description != null && <p className={cn("text-lead", descriptionClassName)}>{description}</p>}
-    </div>
+    </InView>
   );
 }

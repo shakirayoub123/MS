@@ -1,3 +1,4 @@
+import InView from "@/components/ui/InView";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,6 +8,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { getPost, posts } from "@/data/blog";
 import { siteConfig } from "@/data/site";
 import s from "./article.module.css";
+import Page from "@/components/layout/Page";
 
 export async function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -32,7 +34,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <main className={s.page}>
+    <Page className={s.page}>
       {/* header */}
       <header className="page-hero mx-auto max-w-[932px] !pb-0 text-center">
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -81,7 +83,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
 
       {/* CTA */}
       <div className="mx-auto mt-[var(--section-y)] max-w-[var(--text-width)] px-[var(--gutter)]">
-        <div className={s.cta}>
+        <InView className={`reveal ${s.cta}`}>
           <span className={s.ctaSpark} aria-hidden>
             ✷
           </span>
@@ -94,7 +96,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
               Start a project
             </Button>
           </div>
-        </div>
+        </InView>
       </div>
 
       {/* more posts */}
@@ -112,13 +114,13 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             </svg>
           </Link>
         </div>
-        <div className="section-content grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <InView className="reveal-group section-content grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {more.map((p) => (
             <BlogCard key={p.slug} p={p} />
           ))}
-        </div>
+        </InView>
         </div>
       </section>
-    </main>
+    </Page>
   );
 }

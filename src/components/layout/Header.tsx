@@ -43,6 +43,7 @@ export default function Header() {
     <header
       ref={headerRef}
       data-hidden={hidden}
+      style={{ viewTransitionName: "site-header" }} // held still during page transitions (motion.css)
       className={`sticky top-0 z-50 px-4 pt-[15px] transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
         hidden ? "pointer-events-none -translate-y-[150%]" : "translate-y-0"
       }`}

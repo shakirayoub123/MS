@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ComponentPropsWithoutRef } from "react";
 
 /**
  * Marks its wrapper so CSS can play an entrance once it scrolls into view:
  * data-inview="wait" (still below the screen) → data-inview="play".
+ * Add className="reveal" or "reveal-group" for the site's standard entrance (motion.css).
  * Without JS, or if it's already on screen, content is simply visible.
  */
-export default function InView({ className, children }: { className?: string; children: ReactNode }) {
+export default function InView(props: ComponentPropsWithoutRef<"div">) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,9 +30,5 @@ export default function InView({ className, children }: { className?: string; ch
     };
   }, []);
 
-  return (
-    <div ref={ref} className={className}>
-      {children}
-    </div>
-  );
+  return <div ref={ref} {...props} />;
 }

@@ -1,9 +1,10 @@
 import PageHero from "@/components/sections/PageHero";
+import Page from "@/components/layout/Page";
 
 export default function PrivacyPolicyPage() {
   return (
-    <main>
+    <Page>
       <PageHero title="Privacy policy" />
-    </main>
+    </Page>
   );
 }
