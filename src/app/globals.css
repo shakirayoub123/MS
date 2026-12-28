@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./common.css"; /* spacing, widths and text styles shared by every page */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -62,95 +63,6 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-/* ---------- Shared type scale (General Sans) ---------- */
-@layer components {
-  /* section headings — 52/55, -0.04em, 500 */
-  .heading-section {
-    font-weight: 500;
-    font-size: 36px;
-    line-height: 1.08;
-    letter-spacing: -0.04em;
-    color: var(--foreground);
-  }
-  /* card titles — 22/29, -0.02em, 500 */
-  .heading-card {
-    font-weight: 500;
-    font-size: 22px;
-    line-height: 29px;
-    letter-spacing: -0.02em;
-    color: var(--foreground);
-  }
-  /* section subtitles — 18/27 */
-  .text-lead {
-    font-size: 17px;
-    line-height: 26px;
-    letter-spacing: -0.01em;
-    color: var(--muted);
-  }
-  /* card / body copy — 15/23 */
-  .text-body {
-    font-size: 15px;
-    line-height: 23px;
-    letter-spacing: 0;
-    color: var(--muted);
-  }
-  @media (min-width: 640px) {
-    .heading-section { font-size: 52px; line-height: 55px; }
-    .text-lead { font-size: 18px; line-height: 27px; }
-  }
-}
-
-/* ---------- Section header (eyebrow → heading → description) ----------
-   Use <SectionHeader /> or these classes so every section has identical spacing:
-   eyebrow → heading: 12px · heading → description: 8px                       */
-@layer components {
-  .section-head {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-  }
-  .section-head[data-align="center"] {
-    align-items: center;
-    text-align: center;
-  }
-  .section-head > * { margin: 0; }
-  .section-head > * + .heading-section { margin-top: 12px; }
-  .section-head > * + .text-lead { margin-top: 8px; }
-
-  /* eyebrow: mono label with brand-blue dot */
-  .section-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 15.6px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .section-eyebrow::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    border-radius: 9999px;
-    background: #2624fa;
-  }
-  /* eyebrow: bordered tag */
-  .section-badge {
-    display: inline-flex;
-    padding: 5px 10px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    font-size: 14px;
-    line-height: 16.8px;
-    color: var(--foreground);
-  }
 }
 
 /* dark theme: glowing blue wave ribbons, top-left + bottom-right (public/images/bg/waves.svg) */

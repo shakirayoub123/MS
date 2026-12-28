@@ -1,3 +1,4 @@
+import PageHero from "@/components/sections/PageHero";
 import { notFound } from "next/navigation";
 import { industries, getIndustry } from "@/data/industries";
 
@@ -9,5 +10,9 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) notFound();
-  return <main className="mx-auto max-w-7xl px-4 py-16">{industry.title}</main>;
+  return (
+    <main>
+      <PageHero title={industry.title} />
+    </main>
+  );
 }

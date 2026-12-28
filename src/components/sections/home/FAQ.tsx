@@ -19,8 +19,8 @@ export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" aria-label="Frequently asked questions" className={`px-4 py-24 ${s.section}`}>
-      <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[400px_1fr] lg:gap-16">
+    <section id="faq" aria-label="Frequently asked questions" className={`site-section ${s.section}`}>
+      <div className="site-container grid gap-12 lg:grid-cols-[400px_1fr] lg:gap-16">
         {/* left — stays in view while the questions scroll (like the reference) */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeader

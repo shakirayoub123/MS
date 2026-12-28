@@ -62,8 +62,8 @@ function Pill({ c }: { c: Client }) {
 
 export default function ClientLogos() {
   return (
-    <section id="clients" aria-label="Our clients" className="px-4 py-24">
-      <div className="mx-auto max-w-[1200px]">
+    <section id="clients" aria-label="Our clients" className="site-section">
+      <div className="site-container">
         <SectionHeader
           align="center"
           eyebrow="Our clients"
@@ -75,7 +75,7 @@ export default function ClientLogos() {
       </div>
 
       {/* Ticker rows (edges fade out) */}
-      <div className={`mx-auto mt-10 max-w-[1200px] ${styles.rows}`}>
+      <div className={`site-container section-content ${styles.rows}`}>
         {rows.map((row, r) => (
           <div
             key={r}

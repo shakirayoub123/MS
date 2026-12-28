@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 type Story = {
   /** Client / business name. */
@@ -12,7 +12,8 @@ type Story = {
   delivered: string[];
   /** Live project URL — falls back to the portfolio page. */
   url?: string;
-  color: string; // card background
+  color: string; // card background (light mode)
+  dark: string; // card background (dark mode): deep tint of the same hue
   /** Project screenshot for the left panel (preferred) … */
   image?: string;
   /** … otherwise the client logo is shown on a tinted panel. */
@@ -34,6 +35,7 @@ const stories: Story[] = [
     logo: "/images/clients/phambili-coaching.png",
     image: "/images/blog/design.jpg", // placeholder — swap for a project screenshot
     color: "#cfe8da",
+    dark: "#11231b",
   },
   {
     name: "Oracare Dental Kensington",
@@ -46,6 +48,7 @@ const stories: Story[] = [
     logo: "/images/clients/oracare-dental.png",
     image: "/images/testimonials/juniper.jpg", // placeholder — swap for a project screenshot
     color: "#f9dcc4",
+    dark: "#2a1c12",
   },
   {
     name: "Seven Studios",
@@ -59,6 +62,7 @@ const stories: Story[] = [
     image: "/images/work/seven-studios.jpg",
     url: "https://sevenstudios.co.uk",
     color: "#dcd6f4",
+    dark: "#1a1834",
   },
   {
     name: "Senergie",
@@ -71,6 +75,7 @@ const stories: Story[] = [
     logo: "/images/clients/senergie.png",
     image: "/images/blog/brand.jpg", // placeholder — swap for a project screenshot
     color: "#d3e7f2",
+    dark: "#0f2130",
   },
   {
     name: "Career Reform",
@@ -83,6 +88,7 @@ const stories: Story[] = [
     logo: "/images/clients/career-reform.png",
     image: "/images/blog/digital.jpg", // placeholder — swap for a project screenshot
     color: "#fde7ea",
+    dark: "#2b1519",
   },
 ];
 
@@ -107,8 +113,8 @@ function Media({ s }: { s: Story }) {
 function Card({ s }: { s: Story }) {
   return (
     <div
-      className="flex h-full flex-col gap-6 rounded-[28px] p-5 text-[#1e1e1e] shadow-[0_30px_60px_-30px_rgba(10,10,69,0.35),inset_0_0_0_1px_rgba(255,255,255,0.6)] md:flex-row md:gap-8 md:p-6"
-      style={{ backgroundColor: s.color }}
+      className="flex h-full flex-col gap-6 rounded-[28px] bg-(--card-c) p-5 text-[#1e1e1e] shadow-[0_30px_60px_-30px_rgba(10,10,69,0.35),inset_0_0_0_1px_rgba(255,255,255,0.6)] md:flex-row md:gap-8 md:p-6 dark:bg-(--card-d) dark:text-white dark:shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8),inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+      style={{ "--card-c": s.color, "--card-d": s.dark } as CSSProperties}
     >
       <div className="h-[200px] shrink-0 overflow-hidden rounded-[20px] md:h-full md:w-[44%] shadow-[0_12px_30px_-14px_rgba(10,10,69,0.45)]">
         <Media s={s} />
@@ -116,24 +122,24 @@ function Card({ s }: { s: Story }) {
       <div className="flex min-w-0 flex-1 flex-col md:py-1">
         {/* tags */}
         <div className="flex flex-wrap gap-2">
-          <span className="rounded-full bg-[#0a0a45] px-3 py-1 text-[12.5px] font-medium text-white">{s.service}</span>
-          <span className="rounded-full bg-white/60 px-3 py-1 text-[12.5px] font-medium text-[#1e1e1e]">{s.industry}</span>
+          <span className="rounded-full bg-[#0a0a45] px-3 py-1 text-[12.5px] font-medium text-white dark:bg-[#0e7fc6]">{s.service}</span>
+          <span className="rounded-full bg-white/60 px-3 py-1 text-[12.5px] font-medium text-[#1e1e1e] dark:bg-white/10 dark:text-white/85">{s.industry}</span>
         </div>
-        <p className="mt-4 text-[20px] font-medium leading-[26px] tracking-[-0.01em] text-[#111]">{s.name}</p>
-        <h3 className="mt-2 text-[22px] font-medium leading-[28px] tracking-[-0.02em] text-[#111] md:text-[26px] md:leading-[32px]">
+        <p className="mt-4 text-[20px] font-medium leading-[26px] tracking-[-0.01em] text-[#111] dark:text-white">{s.name}</p>
+        <h3 className="mt-2 text-[22px] font-medium leading-[28px] tracking-[-0.02em] text-[#111] md:text-[26px] md:leading-[32px] dark:text-white">
           {s.headline}
         </h3>
-        <p className="mt-3 text-[15.5px] leading-[24px] text-[#4a4a48]">{s.description}</p>
+        <p className="mt-3 text-[15.5px] leading-[24px] text-[#4a4a48] dark:text-white/65">{s.description}</p>
 
-        <div className="mt-6 flex items-center justify-between gap-4 border-t border-black/10 pt-4 md:mt-auto">
+        <div className="mt-6 flex items-center justify-between gap-4 border-t border-black/10 pt-4 md:mt-auto dark:border-white/10">
           <div className="min-w-0">
-            <p className="text-[15px] font-semibold text-[#111]">Services Delivered</p>
-            <p className="mt-1 text-[13.5px] leading-[20px] text-[#6f6f6f]">{s.delivered.join(" · ")}</p>
+            <p className="text-[15px] font-semibold text-[#111] dark:text-white">Services Delivered</p>
+            <p className="mt-1 text-[13.5px] leading-[20px] text-[#6f6f6f] dark:text-white/55">{s.delivered.join(" · ")}</p>
           </div>
           <a
             href={s.url ?? "/portfolio"}
             {...(s.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-[#111]"
+            className="group inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold text-[#111] dark:text-white"
           >
             View Project
             <span className="grid size-[22px] place-items-center rounded-[5px] bg-[#0e7fc6] text-white transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">

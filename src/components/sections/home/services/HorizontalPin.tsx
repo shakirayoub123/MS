@@ -92,18 +92,18 @@ export default function HorizontalPin({ header, children }: { header: ReactNode;
     <div ref={outerRef} style={pinned ? { height: stickyH + PIN } : undefined}>
       <div
         ref={stickyRef}
-        className={pinned ? "sticky px-4 py-24" : "px-4 py-24"}
+        className={pinned ? "site-section sticky" : "site-section"}
         // stick at the top; if the block is taller than the window, stick once its bottom is in view
         style={pinned ? { top: `min(0px, calc(100vh - ${stickyH}px))` } : undefined}
       >
-        <div className="mx-auto w-full max-w-[1200px]">
+        <div className="site-container">
           {header}
           <div
             ref={viewportRef}
             className={
               pinned
-                ? "mt-10 [clip-path:inset(-60px_0)]"
-                : "-mx-4 mt-10 snap-x snap-mandatory overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                ? "section-content [clip-path:inset(-60px_0)]"
+                : "section-content -mx-4 snap-x snap-mandatory overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             }
           >
             <div ref={rowRef} className="flex w-max gap-[30px] will-change-transform">

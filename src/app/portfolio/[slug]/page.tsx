@@ -1,14 +1,15 @@
+import PageHero from "@/components/sections/PageHero";
 import { Suspense } from "react";
 
 async function Detail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   // TODO: load content for this slug
-  return <>{slug}</>;
+  return <PageHero title={slug} />;
 }
 
 export default function DetailPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <main className="mx-auto max-w-7xl px-4 py-16">
+    <main>
       <Suspense fallback={null}>
         <Detail params={params} />
       </Suspense>

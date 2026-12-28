@@ -1,0 +1,195 @@
+/* ==========================================================================
+   COMMON STYLES — the one place for spacing, widths and text styles.
+   Change a value here and every page follows.
+
+   Layout   .site-section      a section: space above/below + side gutters
+            .site-container    centres content at the site width
+            .page-hero         top block of a page (holds the main headline)
+            .section-content   gap between a section header and its content
+   Text     .heading-page      main headline of a page (h1)
+            .heading-section   section headline (h2)
+            .heading-sub       headline inside an article or banner
+            .heading-card      card title
+            .text-intro        paragraph under the main headline
+            .text-lead         paragraph under a section headline
+            .text-body         card and small copy
+            .text-article      long reading text
+            .text-meta         dates, small notes
+   Labels   .section-eyebrow · .section-badge · .section-pill
+   Tip      <SectionHeader /> and <PageHero /> already use these.
+   ========================================================================== */
+
+:root {
+  /* layout */
+  --site-width: 1200px;
+  --text-width: 740px; /* articles */
+  --gutter: 16px; /* side space on small screens */
+
+  /* vertical rhythm */
+  --section-y: 96px; /* above and below every section */
+  --hero-top: 56px;
+  --hero-bottom: 56px;
+  --head-gap: 48px; /* section header → content */
+  --eyebrow-gap: 12px; /* label → headline */
+  --lead-gap: 8px; /* section headline → description */
+
+  /* labels */
+  --pill-bg: #eae4d8;
+}
+[data-theme="dark"] { --pill-bg: rgba(255, 255, 255, 0.1); }
+@media (min-width: 640px) {
+  :root {
+    --hero-top: 80px;
+    --hero-bottom: 80px;
+  }
+}
+
+@layer components {
+  /* ---------- Layout ---------- */
+  .site-section { padding: var(--section-y) var(--gutter); }
+  .site-container {
+    width: 100%;
+    max-width: var(--site-width);
+    margin-inline: auto;
+  }
+  .page-hero { padding: var(--hero-top) var(--gutter) var(--hero-bottom); }
+  .section-content { margin-top: var(--head-gap); }
+
+  /* ---------- Headings (phone → tablet → desktop) ---------- */
+  .heading-page {
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    color: var(--foreground);
+  }
+  .heading-section {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    color: var(--foreground);
+  }
+  .heading-sub {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    color: var(--foreground);
+  }
+  .heading-card {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 29px;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+
+  /* ---------- Text ---------- */
+  .text-intro {
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+  .text-lead {
+    font-size: 17px;
+    line-height: 26px;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+  .text-body {
+    font-size: 15px;
+    line-height: 23px;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .text-article {
+    font-size: 17px;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+  .text-meta {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) {
+    .heading-page { font-size: 60px; }
+    .heading-section { font-size: 52px; line-height: 55px; }
+    .heading-sub { font-size: 34px; }
+    .text-intro { font-size: 19px; }
+    .text-lead { font-size: 18px; line-height: 27px; }
+    .text-article { font-size: 19px; }
+  }
+  @media (min-width: 1024px) {
+    .heading-page { font-size: 72px; }
+    /* same headline in a narrow column (contact page) */
+    .heading-page[data-size="compact"] { font-size: 60px; }
+  }
+
+  /* ---------- Section header: label → headline → description ---------- */
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .section-head[data-align="center"] {
+    align-items: center;
+    text-align: center;
+  }
+  .section-head > * { margin: 0; }
+  .section-head > * + .heading-section { margin-top: var(--eyebrow-gap); }
+  .section-head > * + .text-lead { margin-top: var(--lead-gap); }
+
+  /* ---------- Labels ---------- */
+  /* mono label with a brand-blue dot */
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 15.6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .section-eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #2624fa;
+  }
+  /* bordered tag */
+  .section-badge {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 14px;
+    line-height: 16.8px;
+    color: var(--foreground);
+  }
+  /* wide sand pill */
+  .section-pill {
+    display: inline-flex;
+    align-items: center;
+    width: 220px;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 9999px;
+    background: var(--pill-bg);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--foreground);
+  }
+}

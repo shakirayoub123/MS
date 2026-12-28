@@ -1,19 +1,16 @@
 import type { CSSProperties } from "react";
-import { Host_Grotesk } from "next/font/google";
 import Button from "@/components/ui/Button";
 import s from "./AboutHero.module.css";
-
-const hostGrotesk = Host_Grotesk({ subsets: ["latin"], weight: ["400", "500"], display: "swap" });
 
 const title = "A good creative partner makes the complex feel clear.";
 
 export default function AboutHero() {
   return (
-    <section aria-label="About us" className={`${s.hero} ${hostGrotesk.className}`}>
-      <div className={s.inner}>
-        <p className={s.pill}>The studio</p>
+    <section aria-label="About us" className="page-hero">
+      <div className={`site-container ${s.inner}`}>
+        <p className={`section-pill ${s.pill}`}>The studio</p>
 
-        <h1 className={s.title}>
+        <h1 className="heading-page max-w-[960px]">
           {title.split(" ").map((word, i) => (
             <span key={i}>
               <span className={s.word} style={{ "--i": i } as CSSProperties}>
@@ -23,7 +20,7 @@ export default function AboutHero() {
           ))}
         </h1>
 
-        <p className={s.text}>
+        <p className="text-intro max-w-[600px] text-balance">
           Mir Web Solutions is a digital studio working across websites, software, and AI. We help businesses turn
           ambitious ideas into clear, compelling experiences.
         </p>

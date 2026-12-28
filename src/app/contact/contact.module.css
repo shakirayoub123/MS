@@ -1,20 +1,4 @@
 /* Contact page — layout matched to the web-designer template, in Mir Web colours. */
-.title {
-  max-width: 480px;
-  font-size: clamp(44px, 5vw, 64px);
-  font-weight: 500;
-  line-height: 1.04;
-  letter-spacing: -0.042em;
-  color: var(--foreground);
-}
-.intro {
-  margin-top: 24px;
-  max-width: 480px;
-  font-size: 19px;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
-  color: var(--muted);
-}
 .note {
   margin-top: 24px;
   font-family: var(--font-hand), cursive;

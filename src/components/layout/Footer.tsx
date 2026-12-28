@@ -33,8 +33,8 @@ const link =
 
 export default function Footer() {
   return (
-    <footer className="mt-10 border-t border-foreground/15 px-4 pb-10 sm:px-[70px]">
-      <div className="mx-auto max-w-[1300px]">
+    <footer className="mt-10 border-t border-foreground/15 px-[var(--gutter)] pb-10">
+      <div className="site-container">
         <div className="mt-12 grid gap-12 md:grid-cols-2 lg:mt-14 lg:grid-cols-[minmax(0,480fr)_minmax(0,284fr)_minmax(0,284fr)_252fr] lg:gap-0">
           {/* brand + newsletter */}
           <div className="lg:pr-10 xl:pr-[80px]">

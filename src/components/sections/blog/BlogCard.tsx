@@ -14,13 +14,13 @@ export default function BlogCard({ p }: { p: BlogPost }) {
         <span className={s.tag}>{p.tag}</span>
       </div>
       <div className="px-3 pt-4">
-        <p className={`flex items-center gap-2 text-[14px] leading-[20.3px] ${s.meta}`}>
+        <p className={`flex items-center gap-2 text-meta ${s.meta}`}>
           {p.date}
           <span className={s.spark} aria-hidden>✷</span>
           {p.read}
         </p>
-        <h3 className="mt-2.5 max-w-[260px] text-[26px] font-normal leading-[30px] tracking-[-0.03em] text-foreground">{p.title}</h3>
-        <p className="mt-2.5 max-w-[310px] text-[16px] leading-[24.8px] tracking-[-0.008em] text-muted">{p.excerpt}</p>
+        <h3 className="heading-card mt-2.5 max-w-[300px]">{p.title}</h3>
+        <p className="text-body mt-2 max-w-[310px]">{p.excerpt}</p>
       </div>
     </Link>
   );

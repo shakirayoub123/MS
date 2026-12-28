@@ -5,8 +5,8 @@ import { team } from "@/data/team";
 
 export default function Hero() {
   return (
-    <section className="px-4 pb-20 pt-14 sm:pt-[76px]">
-      <div className="mx-auto flex max-w-[1180px] flex-col items-center text-center">
+    <section className="page-hero">
+      <div className="site-container flex flex-col items-center text-center">
         {/* Badge */}
         <div className="flex items-center rounded-full border border-border bg-card py-[3px] pl-[3px] pr-4 shadow-[0_4px_14px_-8px_rgba(0,0,0,0.12)]">
           <AvatarStack people={team} />
@@ -22,12 +22,12 @@ export default function Hero() {
         </div>
 
         {/* Heading */}
-        <h1 className="mt-8 max-w-[880px] text-[44px] font-medium leading-[1.04] tracking-[-0.045em] text-foreground sm:text-[64px] lg:text-[80px] lg:leading-[82px]">
+        <h1 className="heading-page mt-8 max-w-[880px]">
           We design websites that bring you <span className="text-foreground">clients</span>
         </h1>
 
         {/* Sub-heading */}
-        <p className="mt-5 max-w-[590px] text-[17px] leading-[1.55] text-muted sm:text-[19px]">
+        <p className="text-intro mt-5 max-w-[600px]">
           Framer websites for growing businesses. Most go live in five weeks,
           and you can edit every page yourself.
         </p>

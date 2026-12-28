@@ -1,14 +1,12 @@
-/* Journal article — layout matched to Orvena's article page, in Mir Web colours. */
+/* Journal article — only what's special here; spacing and text styles come from common.css. */
 .page {
   --pill: #eae4d8;
   --rule: #e2dcd0;
-  --body: #3d3f49;
   --meta: #858792;
 }
 :global([data-theme="dark"]) .page {
   --pill: rgba(255, 255, 255, 0.08);
   --rule: rgba(255, 255, 255, 0.1);
-  --body: #c4c6d6;
   --meta: #9a9cb0;
 }
 
@@ -52,15 +50,6 @@
   transform: rotate(-3deg);
 }
 
-.title {
-  margin: 28px auto 0;
-  max-width: 760px;
-  font-size: clamp(40px, 6vw, 72px);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
-  color: var(--foreground);
-}
 .meta {
   margin-top: 22px;
   display: flex;
@@ -68,30 +57,21 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  font-size: 14px;
-  line-height: 20px;
   color: var(--meta);
 }
 .spark { color: #139ce7; }
 
-/* hero */
-.hero { position: relative; }
-.heroBack {
-  position: absolute;
-  inset: 2% -1.2% -2% -1.2%;
-  border-radius: 34px;
-  background: linear-gradient(120deg, #0a0a45 0%, #0e7fc6 60%, #139ce7 100%);
-  transform: rotate(-2deg);
-}
-.heroImg {
-  position: relative;
+/* cover image: a little wider than the text, so the article starts on the first screen or just below */
+.cover {
   display: block;
   width: 100%;
-  aspect-ratio: 1297 / 662;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
-  border-radius: 34px;
-  transform: rotate(1.5deg);
-  box-shadow: 0 30px 60px -30px rgba(1, 0, 70, 0.45);
+  border-radius: 24px;
+  background: var(--pill);
+}
+@media (max-width: 639px) {
+  .cover { aspect-ratio: 16 / 10; border-radius: 18px; }
 }
 
 /* article body */
@@ -102,21 +82,6 @@
   color: var(--foreground);
 }
 .rule { margin: 28px 0 40px; border: 0; border-top: 1px solid var(--rule); }
-.h2 {
-  margin: 40px 0 18px;
-  font-size: 34px;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  font-weight: 400;
-  color: var(--foreground);
-}
-.p {
-  margin-bottom: 22px;
-  font-size: 19px;
-  line-height: 1.7;
-  letter-spacing: -0.01em;
-  color: var(--body);
-}
 .quote {
   margin-top: 36px;
   padding-left: 18px;
@@ -140,37 +105,8 @@
     linear-gradient(120deg, #020364 0%, #010046 45%, #04052a 100%);
 }
 .ctaSpark { font-size: 26px; line-height: 1; color: #139ce7; }
-.ctaTitle {
-  margin-top: 14px;
-  max-width: 620px;
-  font-size: clamp(26px, 3.2vw, 36px);
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  font-weight: 400;
-}
 
 /* more posts */
-.keep {
-  display: inline-flex;
-  align-items: center;
-  height: 39px;
-  min-width: 248px;
-  padding: 0 18px;
-  border-radius: 9999px;
-  background: var(--pill);
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: var(--foreground);
-}
-.moreTitle {
-  margin-top: 10px;
-  font-size: clamp(36px, 4.5vw, 56px);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.042em;
-  color: var(--foreground);
-}
 .all {
   display: inline-flex;
   align-items: center;

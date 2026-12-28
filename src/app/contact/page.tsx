@@ -19,12 +19,12 @@ const details = [
 
 export default function ContactPage() {
   return (
-    <main className="px-4 pb-24 pt-14 sm:px-[70px] sm:pt-20">
-      <div className="mx-auto grid max-w-[1300px] gap-12 lg:grid-cols-[480px_1fr] lg:gap-[72px]">
+    <main className="page-hero">
+      <div className="site-container grid gap-12 lg:grid-cols-[480px_1fr] lg:gap-[72px]">
         {/* left: intro + details */}
         <div>
-          <h1 className={s.title}>Tell us about your website</h1>
-          <p className={s.intro}>
+          <h1 className="heading-page max-w-[480px]" data-size="compact">Tell us about your website</h1>
+          <p className="text-intro mt-5 max-w-[480px]">
             Fill in the form and we&rsquo;ll reply with a few questions, or a time for a free 20-minute call.
           </p>
           <p className={s.note}>we reply within an hour</p>

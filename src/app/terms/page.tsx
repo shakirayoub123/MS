@@ -1,3 +1,9 @@
+import PageHero from "@/components/sections/PageHero";
+
 export default function TermsPage() {
-  return <main className="mx-auto max-w-7xl px-4 py-16">TermsPage</main>;
+  return (
+    <main>
+      <PageHero title="Terms" />
+    </main>
+  );
 }

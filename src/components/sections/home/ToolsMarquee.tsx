@@ -7,6 +7,7 @@ import {
   siGoogleanalytics, siGooglesearchconsole, siSemrush, siGoogleads, siMeta,
   siHubspot, siMailchimp, siClaude, siN8n, siZapier,
 } from "simple-icons";
+import SectionHeader from "@/components/ui/SectionHeader";
 import ToolsStage from "./ToolsStage";
 import s from "./ToolsMarquee.module.css";
 
@@ -108,17 +109,20 @@ function PointingHand() {
 
 export default function ToolsMarquee() {
   return (
-    <section id="tools" aria-label="Tools we build with" className={`px-4 py-24 ${s.section}`}>
-      <div className="mx-auto max-w-[1200px]">
-        <h2 className="heading-section flex items-center gap-5">
-          <PointingHand />
-          The tools and technologies behind our work
-        </h2>
-        <p className="text-lead mt-5 max-w-[640px]">
-          Trusted platforms we use to design, build and grow your business.
-        </p>
+    <section id="tools" aria-label="Tools we build with" className={`site-section ${s.section}`}>
+      <div className="site-container">
+        <SectionHeader
+          title={
+            <>
+              <PointingHand />
+              The tools and technologies behind our work
+            </>
+          }
+          titleClassName="flex items-center gap-5"
+          description="Trusted platforms we use to design, build and grow your business."
+        />
 
-        <ToolsStage className={`mt-[45px] ${s.tray}`}>
+        <ToolsStage className={`section-content ${s.tray}`}>
           <div className={s.rows}>
             {rows.map((row, r) => (
               <div key={r} data-row className={s.row} style={{ "--n": row.length } as CSSProperties}>

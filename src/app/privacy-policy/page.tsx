@@ -1,3 +1,9 @@
+import PageHero from "@/components/sections/PageHero";
+
 export default function PrivacyPolicyPage() {
-  return <main className="mx-auto max-w-7xl px-4 py-16">PrivacyPolicyPage</main>;
+  return (
+    <main>
+      <PageHero title="Privacy policy" />
+    </main>
+  );
 }

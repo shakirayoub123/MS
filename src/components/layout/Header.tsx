@@ -47,7 +47,7 @@ export default function Header() {
         hidden ? "pointer-events-none -translate-y-[150%]" : "translate-y-0"
       }`}
     >
-      <nav className="relative mx-auto max-w-[1180px] rounded-2xl border border-border bg-card shadow-[0_10px_30px_-14px_rgba(0,0,0,0.14)]">
+      <nav className="site-container relative rounded-2xl border border-border bg-card shadow-[0_10px_30px_-14px_rgba(0,0,0,0.14)]">
         <div className="flex h-[60px] items-center pl-5 pr-[7px]">
           <Logo />
 

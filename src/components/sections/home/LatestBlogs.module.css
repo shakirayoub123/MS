@@ -20,12 +20,6 @@
   --meta: #9a9cb0;
 }
 
-.pill {
-  background: var(--pill);
-  border-radius: 9999px;
-  color: var(--foreground);
-}
-
 .card {
   display: block;
   padding: 10px 10px 24px;

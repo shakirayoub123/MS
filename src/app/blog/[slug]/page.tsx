@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Button from "@/components/ui/Button";
 import BlogCard, { cardTheme } from "@/components/sections/blog/BlogCard";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { getPost, posts } from "@/data/blog";
 import { siteConfig } from "@/data/site";
 import s from "./article.module.css";
@@ -33,7 +34,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   return (
     <main className={s.page}>
       {/* header */}
-      <header className="mx-auto max-w-[900px] px-4 pt-14 text-center sm:pt-20">
+      <header className="page-hero mx-auto max-w-[932px] !pb-0 text-center">
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link href="/blog" className={s.back}>
             Back to journal
@@ -45,8 +46,8 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
           </Link>
           <span className={s.tag}>{post.tag}</span>
         </div>
-        <h1 className={s.title}>{post.title}</h1>
-        <p className={s.meta}>
+        <h1 className="heading-page mt-7">{post.title}</h1>
+        <p className={`text-meta ${s.meta}`}>
           <span className="text-foreground">{siteConfig.name}</span>
           <Spark />
           <time>{post.dateLong}</time>
@@ -55,24 +56,21 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
         </p>
       </header>
 
-      {/* hero image on a tilted brand-gradient backing */}
-      <div className="mx-auto mt-12 max-w-[1330px] px-4 sm:px-8">
-        <div className={s.hero}>
-          <span className={s.heroBack} aria-hidden />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.image} alt="" className={s.heroImg} />
-        </div>
+      {/* cover image */}
+      <div className="mx-auto mt-10 max-w-[892px] px-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={post.image} alt="" className={s.cover} />
       </div>
 
       {/* article */}
-      <article className="mx-auto mt-24 max-w-[740px] px-4">
+      <article className="mx-auto mt-10 sm:mt-14 max-w-[var(--text-width)] px-[var(--gutter)]">
         <p className={s.lead}>{post.lead}</p>
         <hr className={s.rule} />
         {post.sections.map((sec, i) => (
           <section key={i}>
-            {sec.heading && <h2 className={s.h2}>{sec.heading}</h2>}
+            {sec.heading && <h2 className="heading-sub mb-[18px] mt-10">{sec.heading}</h2>}
             {sec.paragraphs.map((para, j) => (
-              <p key={j} className={s.p}>
+              <p key={j} className="text-article mb-[22px]">
                 {para}
               </p>
             ))}
@@ -82,12 +80,12 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
       </article>
 
       {/* CTA */}
-      <div className="mx-auto mt-24 max-w-[688px] px-4">
+      <div className="mx-auto mt-[var(--section-y)] max-w-[var(--text-width)] px-[var(--gutter)]">
         <div className={s.cta}>
           <span className={s.ctaSpark} aria-hidden>
             ✷
           </span>
-          <h3 className={s.ctaTitle}>Working on a website or app that needs to grow your business? We would love to help.</h3>
+          <h3 className="heading-sub mt-3.5 !text-white">Working on a website or app that needs to grow your business? We would love to help.</h3>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button href="/portfolio" size="sm">
               Explore our work
@@ -100,12 +98,13 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
       </div>
 
       {/* more posts */}
-      <section className={`mx-auto mt-28 max-w-[1312px] px-4 pb-28 ${cardTheme}`}>
+      <section className={`site-section ${cardTheme}`}>
+        <div className="site-container">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span className={s.keep}>Keep reading</span>
-            <h2 className={s.moreTitle}>More notes from the studio.</h2>
-          </div>
+          <SectionHeader
+            eyebrow={<span className="section-pill">Keep reading</span>}
+            title="More notes from the studio."
+          />
           <Link href="/blog" className={s.all}>
             All articles
             <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -113,10 +112,11 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             </svg>
           </Link>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="section-content grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {more.map((p) => (
             <BlogCard key={p.slug} p={p} />
           ))}
+        </div>
         </div>
       </section>
     </main>

@@ -164,15 +164,17 @@ export default function ClientReels() {
   const duration = `${(testimonials.length * 300) / 40}s`;
 
   return (
-    <section id="testimonials-video" aria-label="Client video testimonials" className="py-16">
-      <div className="mx-auto mb-10 max-w-[1200px] px-4">
-        <SectionHeader
-          eyebrow="Client testimonials"
-          eyebrowStyle="badge"
-          title="Loved by creators and brands"
-          description="Real stories from the people we help show up, stand out, and grow online. Hover a video to play it, tap the speaker for sound."
-          descriptionClassName="max-w-[600px]"
-        />
+    <section id="testimonials-video" aria-label="Client video testimonials" className="site-section !px-0">
+      <div className="mb-[var(--head-gap)] px-[var(--gutter)]">
+        <div className="site-container">
+          <SectionHeader
+            eyebrow="Client testimonials"
+            eyebrowStyle="badge"
+            title="Loved by creators and brands"
+            description="Real stories from the people we help show up, stand out, and grow online. Hover a video to play it, tap the speaker for sound."
+            descriptionClassName="max-w-[600px]"
+          />
+        </div>
       </div>
 
       <div ref={rootRef} className={s.viewport}>

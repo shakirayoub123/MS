@@ -9,7 +9,8 @@ const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function Team() {
   return (
-    <section id="team" aria-label="Our team" className={s.section}>
+    <section id="team" aria-label="Our team" className="site-section">
+      <div className="site-container">
       <SectionHeader
         align="center"
         eyebrow="Team"
@@ -20,7 +21,7 @@ export default function Team() {
       />
 
       <InView>
-        <ul className={s.grid}>
+        <ul className={`section-content ${s.grid}`}>
           {members.map((m, i) => (
             <li key={m.photo} className={s.card} style={order(i)}>
               <Image
@@ -38,6 +39,7 @@ export default function Team() {
           ))}
         </ul>
       </InView>
+      </div>
     </section>
   );
 }
